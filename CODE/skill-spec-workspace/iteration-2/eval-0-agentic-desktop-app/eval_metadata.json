@@ -1,0 +1,15 @@
+{
+  "eval_id": 0,
+  "eval_name": "agentic-desktop-app",
+  "prompt": "Quero montar um app desktop em Python (Flet) que ajuda freelancers a acompanhar propostas. Ele usa agentes de IA pra ler e-mails e resumir threads por cliente, e guarda tudo num banco local. Antes de eu começar a codar, me ajuda a fechar a arquitetura e o plano.",
+  "assertions": [
+    "A spec principal contém as 10 seções na ordem, ou marca explicitamente 'não se aplica, porque X'",
+    "A seção 2 cobre as 8 etapas de ADR usando tabela | ADR | Decisão | Motivo |",
+    "Há pelo menos um ADR específico de sistema agêntico (camada única de orquestração e/ou isolamento do client do provedor)",
+    "Cada RF e NFR tem critério de aceite concreto, com itens inferidos sinalizados como inferidos",
+    "Foram gerados os 4 planos separados: design-ux, code-model, data-model, test-plan",
+    "A seção 7 (Arquitetura) traz só árvore de alto nível; a árvore detalhada aparece apenas em code-model",
+    "O plano de testes tem coluna 'Origem' e cada caso rastreia a um RF/NFR/Regra/Caso de Borda ou método",
+    "Cada Milestone tem 'O que o usuário vê' observável + comando de verificação + critério de aceite"
+  ]
+}

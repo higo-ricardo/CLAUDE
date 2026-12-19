@@ -1,0 +1,13 @@
+{
+  "eval_id": 3,
+  "eval_name": "spec-revision-propagation",
+  "prompt": "Aqui estão a spec e os planos separados do projeto de backup (anexos: backup-tool-spec.md, backup-incremental-code-model.md, backup-incremental-data-model.md, backup-incremental-test-plan.md). O cliente mudou uma regra de negócio: o limite de backup agora é por espaço usado (bytes somados), não por número de arquivos. Atualiza o conjunto.",
+  "assertions": [
+    "Propõe o diff/lista de mudanças antes de reescrever",
+    "Atualiza a regra de negócio (seção 5) para o limite por espaço usado (soma de bytes)",
+    "Regrava o <slug>-code-model.md com o contrato do método de checagem de limite alterado para somar bytes",
+    "Regrava o <slug>-test-plan.md com um caso rastreando à RN-01 atualizada (coluna Origem)",
+    "Não regrava o <slug>-data-model.md (a mudança não o toca: o índice já guarda o tamanho)",
+    "Marca explicitamente o que é inferido vs. pedido (o valor-limite do espaço não foi dado)"
+  ]
+}

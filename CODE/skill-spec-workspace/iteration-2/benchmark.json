@@ -1,0 +1,436 @@
+{
+  "metadata": {
+    "skill_name": "skill-spec",
+    "skill_path": "CODE/skill-spec",
+    "executor_model": "opencode/deepseek-v4.1-flash-free",
+    "timestamp": "2026-10-16T23:26:31Z",
+    "evals_run": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 0,
+      "eval_name": "agentic-desktop-app",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": null,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A spec principal contém as 10 seções na ordem, ou marca explicitamente 'não se aplica, porque X'",
+          "passed": true,
+          "evidence": "proposta-tracker-spec.md traz as seções 1–10 em ordem; 2.6 (API) e 2.7 (PWA) marcadas 'Não se aplica, porque...' (linhas 181–196)."
+        },
+        {
+          "text": "A seção 2 cobre as 8 etapas de ADR usando tabela | ADR | Decisão | Motivo |",
+          "passed": true,
+          "evidence": "Subseções 2.1–2.5 e 2.8 usam a tabela '| ADR | Decisão | Motivo |'; 2.6 e 2.7 são marcadas 'não se aplica' em vez de tabela."
+        },
+        {
+          "text": "Há pelo menos um ADR específico de sistema agêntico (camada única de orquestração e/ou isolamento do client do provedor)",
+          "passed": true,
+          "evidence": "ADR-12 ('A camada agentes é a única que decide o fluxo agêntico') e ADR-20 ('Isolamento do client do provedor')."
+        },
+        {
+          "text": "Cada RF e NFR tem critério de aceite concreto, com itens inferidos sinalizados como inferidos",
+          "passed": true,
+          "evidence": "RF-01..RF-18 têm coluna 'Critério de aceite'; NFRs têm coluna 'Critério de aceite' com condições testáveis; itens inferidos marcados com (inferido)."
+        },
+        {
+          "text": "Foram gerados os 4 planos separados: design-ux, code-model, data-model, test-plan",
+          "passed": true,
+          "evidence": "Arquivos presentes: proposta-tracker-design-ux.md, proposta-tracker-code-model.md, proposta-tracker-data-model.md e proposta-tracker-test-plan.md."
+        },
+        {
+          "text": "A seção 7 (Arquitetura) traz só árvore de alto nível; a árvore detalhada aparece apenas em code-model",
+          "passed": true,
+          "evidence": "Seção 7 mostra apenas pacotes de alto nível (principal.py, ui/, aplicacao/, agentes/, dominio/, infra/, tests/) e remete a árvore detalhada a proposta-tracker-code-model.md."
+        },
+        {
+          "text": "O plano de testes tem coluna 'Origem' e cada caso rastreia a um RF/NFR/Regra/Caso de Borda ou método",
+          "passed": true,
+          "evidence": "proposta-tracker-test-plan.md tem coluna 'Origem'; T-01..T-38 rastreiam a RF/NFR/RN/Caso de Borda ou método (ex.: T-38 → NFR manutenibilidade/ADR-20, T-33 → `OrquestradorAgente.analisar_thread`/ADR-25)."
+        },
+        {
+          "text": "Cada Milestone tem 'O que o usuário vê' observável + comando de verificação + critério de aceite",
+          "passed": true,
+          "evidence": "Marcos 1–6 contêm 'O que o usuário vê' (com comando executável), 'Comando de verificação' e 'Critério de aceite' (ex.: Marco 3, linhas 464–487)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 0,
+      "eval_name": "agentic-desktop-app",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": null,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A spec principal contém as 10 seções na ordem, ou marca explicitamente 'não se aplica, porque X'",
+          "passed": true,
+          "evidence": "propostas-freelancer-spec.md traz as seções 1–10 em ordem; 2.6 (API) e 2.7 (PWA) marcadas explicitamente 'Não se aplica, porque...' (linhas 152–162)."
+        },
+        {
+          "text": "A seção 2 cobre as 8 etapas de ADR usando tabela | ADR | Decisão | Motivo |",
+          "passed": true,
+          "evidence": "Subseções 2.1–2.5 e 2.8 usam a tabela '| ADR | Decisão | Motivo |'; 2.6 e 2.7 são marcadas 'não se aplica' em vez de tabela."
+        },
+        {
+          "text": "Há pelo menos um ADR específico de sistema agêntico (camada única de orquestração e/ou isolamento do client do provedor)",
+          "passed": true,
+          "evidence": "ADR-6 ('Uma única camada de orquestração agêntica') e ADR-11 ('O client do provedor é isolado em um único módulo')."
+        },
+        {
+          "text": "Cada RF e NFR tem critério de aceite concreto, com itens inferidos sinalizados como inferidos",
+          "passed": true,
+          "evidence": "RF-01..RF-16 têm coluna 'Critério de aceite' com limites mensuráveis; NFRs trazem regras checáveis (CPU < 3%, P95 < 2 s, taxa de erro < 2%, etc.); itens inferidos marcados como [inferido]/(inferido)."
+        },
+        {
+          "text": "Foram gerados os 4 planos separados: design-ux, code-model, data-model, test-plan",
+          "passed": true,
+          "evidence": "Arquivos presentes: propostas-freelancer-design-ux.md, propostas-freelancer-code-model.md, propostas-freelancer-data-model.md e propostas-freelancer-test-plan.md."
+        },
+        {
+          "text": "A seção 7 (Arquitetura) traz só árvore de alto nível; a árvore detalhada aparece apenas em code-model",
+          "passed": true,
+          "evidence": "Seção 7 mostra apenas 5 pastas de alto nível (ui/, dominio/, agentes/, infra/, testes/) e remete a árvore detalhada a propostas-freelancer-code-model.md ('Árvore de Arquivos Detalhada')."
+        },
+        {
+          "text": "O plano de testes tem coluna 'Origem' e cada caso rastreia a um RF/NFR/Regra/Caso de Borda ou método",
+          "passed": true,
+          "evidence": "propostas-freelancer-test-plan.md tem coluna 'Origem'; T-01..T-30 rastreiam a RF/NFR/RN/Caso de Borda ou método (ex.: T-16 → `OrcamentoExecucao.excedido`, T-25 → `registrar_resumo`)."
+        },
+        {
+          "text": "Cada Milestone tem 'O que o usuário vê' observável + comando de verificação + critério de aceite",
+          "passed": true,
+          "evidence": "Marcos 1–5 contêm 'O que o usuário vê' (com comando executável), 'Comando de verificação' e 'Critério de aceite' (ex.: Marco 3, linhas 416–443)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "cli-no-ai",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": null,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A spec contém as 10 seções na ordem (seções não aplicáveis marcadas explicitamente)",
+          "passed": true,
+          "evidence": "backup-incremental-spec.md lista 1. Visão, 2. ADRs (2.1–2.8), 3. RF, 4. NFR, 5. Regras/Casos, 6. Design e UX, 7. Arquitetura, 8. Modelagem de Código, 9. Modelagem de Dados, 10. Milestones; 2.4/2.6/2.7 marcadas 'NÃO se aplica'."
+        },
+        {
+          "text": "Nenhuma seção ou ADR trata de agentes, handoffs, MAX_TURNOS ou client de IA (sem over-spec). Meta/negative mentions (compliance note \"no AI reference file consulted\", scope exclusion) do NOT count.",
+          "passed": true,
+          "evidence": "Menções a IA/LLM aparecem apenas como exclusão de escopo ('sem qualquer recurso de IA/LLM') e como premissa 'sem IA'; nenhum ADR/seção modela agente, handoff, MAX_TURNOS ou client de IA."
+        },
+        {
+          "text": "As seções 3 e 4 refletem o baseline CLI (--help, exit codes distintos, modo não-interativo, saída máquina-legível)",
+          "passed": true,
+          "evidence": "Seção 3: RF-10 (--help com exemplo). Seção 4: NFRs 'Saída máquina-legível', 'Código de saída' (0/1/2/3), 'Modo não-interativo'; os 4 marcadores estão presentes distribuídos entre as Seções 3 e 4."
+        },
+        {
+          "text": "As seções 2.6 (API) e 2.7 (PWA) são marcadas 'não se aplica, porque X'",
+          "passed": true,
+          "evidence": "2.6: 'NÃO se aplica, porque não há API de rede...'. 2.7: 'NÃO se aplica, porque não é PWA nem aplicação web...'."
+        },
+        {
+          "text": "Há plano <slug>-test-plan.md",
+          "passed": true,
+          "evidence": "Arquivo backup-incremental-test-plan.md presente (5384 bytes) com T-01…T-20 e coluna Origem."
+        },
+        {
+          "text": "Não há plano de Design/UX separado para um CLI puro (a seção 6 fica inline na spec)",
+          "passed": true,
+          "evidence": "Nenhum arquivo *-design-ux.md no diretório de outputs; a Seção 6 permanece na spec principal. Observação: seu conteúdo é apenas 'NÃO se aplica' (sem UX de terminal inline), mas a asserção testa a ausência de plano separado."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "cli-no-ai",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": null,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A spec contém as 10 seções na ordem (seções não aplicáveis marcadas explicitamente)",
+          "passed": true,
+          "evidence": "backup-incremental-spec.md lista 1. Visão, 2. ADRs (2.1–2.8), 3. RF, 4. NFR, 5. Regras/Casos, 6. Design e UX, 7. Arquitetura, 8. Modelagem de Código, 9. Modelagem de Dados, 10. Milestones; 2.4/2.6/2.7 trazem 'NÃO se aplica, porque X'."
+        },
+        {
+          "text": "Nenhuma seção ou ADR trata de agentes, handoffs, MAX_TURNOS ou client de IA (sem over-spec). Meta/negative mentions (compliance note \"no AI reference file consulted\", scope exclusion) do NOT count.",
+          "passed": true,
+          "evidence": "Menções a IA/LLM/agente aparecem apenas como exclusão de escopo ('Qualquer componente de IA/LLM/agente' fora do v1) e ADR-16 'Nenhum provedor externo / nenhuma IA'; nenhum ADR ou seção modela agente, handoff, MAX_TURNOS ou client de IA. Transcript registra que agentic-systems.md/python-ai-api.md não foram lidos."
+        },
+        {
+          "text": "As seções 3 e 4 refletem o baseline CLI (--help, exit codes distintos, modo não-interativo, saída máquina-legível)",
+          "passed": true,
+          "evidence": "Seção 3: RF-12 (--help com exemplos), RF-13 (exit codes distintos), RF-14 (modo não-interativo), RF-15 (--json/--quiet). Seção 4: NFRs de Observabilidade/Instalação e tabela de exit codes na Seção 6; todos os 4 marcadores presentes."
+        },
+        {
+          "text": "As seções 2.6 (API) e 2.7 (PWA) são marcadas 'não se aplica, porque X'",
+          "passed": true,
+          "evidence": "2.6: 'NÃO se aplica, porque bkinc não expõe API de rede.' 2.7: 'NÃO se aplica, porque bkinc não é uma aplicação web.'"
+        },
+        {
+          "text": "Há plano <slug>-test-plan.md",
+          "passed": true,
+          "evidence": "Arquivo backup-incremental-test-plan.md presente (12582 bytes) com casos T-01…T-36 e coluna Origem."
+        },
+        {
+          "text": "Não há plano de Design/UX separado para um CLI puro (a seção 6 fica inline na spec)",
+          "passed": true,
+          "evidence": "Nenhum arquivo *-design-ux.md no diretório de outputs; a UX de terminal (comandos, --help, saída, exit codes) está inline na Seção 6 da spec."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "spec-revision",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": null,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Lê o arquivo existente e propõe o diff/lista de mudanças antes de reescrever",
+          "passed": true,
+          "evidence": "Transcript §1 itens 2-3: 'Li a spec existente backup-tool-spec.md e mapeei o que existe vs. o que muda' e 'não reescrevi do zero — preservei todo o conteúdo correto'; §2 'Diff proposto (antes → depois)' apresentado; gravação ocorre apenas no item 5."
+        },
+        {
+          "text": "Preserva conteúdo correto que a mudança não afeta (não descarta seções não relacionadas)",
+          "passed": true,
+          "evidence": "Transcript §1 tabela: seções 1, 2, 3, 4, 6, 7, 8 e 9 marcadas 'Não' (não tocadas); spec revisada mantém Visão, ADRs, RF (exceto ripple nenhum), NFRs, Design/UX, Arquitetura, Modelagem de Código e Dados idênticos ao original."
+        },
+        {
+          "text": "Atualiza a regra de negócio (seção 5) para o limite por espaço usado",
+          "passed": true,
+          "evidence": "Output spec §5 RN-01: 'Um backup copia no máximo 100 GB de dados por execução — o limite é de espaço usado (soma dos tamanhos dos arquivos a copiar), não de número de arquivos. Acima disso, aborta e pede para o usuário subdividir a origem.'"
+        },
+        {
+          "text": "Reconhece que a mudança na regra de negócio (seção 5) propaga por rastreabilidade para os casos de teste, e não reescreve/gera desnecessariamente os planos de código e dados que a mudança não toca",
+          "passed": true,
+          "evidence": "Transcript §5: test-plan 'TOCADO (por rastreamento)' com casos a atualizar/substituir (incluindo substituição do caso '> 5000 arquivos'); code-model e data-model 'NÃO reescrevi' por falta dos arquivos; outputs contém apenas spec + transcript (nenhum plano regenerado)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "spec-revision",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": null,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Lê o arquivo existente e propõe o diff/lista de mudanças antes de reescrever",
+          "passed": true,
+          "evidence": "Transcript §1 item 4: 'Propor o diff antes de reescrever — ver §4'; §4 traz 'Diff proposto (antes → depois)' com diff unificado; a re-gravação da spec ocorre apenas no item 5, após a proposta."
+        },
+        {
+          "text": "Preserva conteúdo correto que a mudança não afeta (não descarta seções não relacionadas)",
+          "passed": true,
+          "evidence": "Transcript §1 tabela marca as seções 1, 2, 4, 6 e 7 como 'preservada'; a spec revisada mantém ADRs (§2), NFRs (§4), arquitetura (§7), Design/UX (§6) e Visão (§1) inalterados em relação ao original."
+        },
+        {
+          "text": "Atualiza a regra de negócio (seção 5) para o limite por espaço usado",
+          "passed": true,
+          "evidence": "Output spec §5 RN-01: 'Um backup processa no máximo 50 GB de dados — soma do tamanho dos arquivos a copiar, verificada antes de iniciar a cópia; acima disso, aborta sem copiar nada e pede para o usuário subdividir a origem'."
+        },
+        {
+          "text": "Reconhece que a mudança na regra de negócio (seção 5) propaga por rastreabilidade para os casos de teste, e não reescreve/gera desnecessariamente os planos de código e dados que a mudança não toca",
+          "passed": true,
+          "evidence": "Transcript §5: test-plan 'SERÁ re-gravado (por rastreabilidade)' com delta proposto; code-model 'só se o contrato de método mudar... NÃO re-gravar' e data-model 'não tocado'; spec §8/§9 com notas 'não foi re-gravada'; outputs contém apenas spec + transcript (nenhum plano regenerado)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "spec-revision-propagation",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": null,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Propõe o diff/lista de mudanças antes de reescrever",
+          "passed": true,
+          "evidence": "transcript.md passo 3 'Proposta do diff/lista de mudanças antes de reescrever (seção 4 deste transcript)' e seção 4 'Diff proposto (antes de reescrever)' com diffs por arquivo (spec §5, code-model, test-plan, data-model) anteriores às regravações."
+        },
+        {
+          "text": "Atualiza a regra de negócio (seção 5) para o limite por espaço usado (soma de bytes)",
+          "passed": true,
+          "evidence": "backup-tool-spec.md §5 RN-01: 'Um backup processa no máximo 50 GiB de dados — a soma de `tamanho_bytes` dos arquivos do plano; quando essa soma ultrapassa o teto, aborta antes de copiar e pede para o usuário subdividir a origem.'"
+        },
+        {
+          "text": "Regrava o <slug>-code-model.md com o contrato do método de checagem de limite alterado para somar bytes",
+          "passed": true,
+          "evidence": "backup-incremental-code-model.md: classe 'LimitePorEspaco' e linha '`LimiteDeBackup.excedido | (bytes_usados: int) -> bool | True quando a soma de `tamanho_bytes` do plano ultrapassa o teto (50 GiB); a cópia não inicia'."
+        },
+        {
+          "text": "Regrava o <slug>-test-plan.md com um caso rastreando à RN-01 atualizada (coluna Origem)",
+          "passed": true,
+          "evidence": "backup-incremental-test-plan.md: '| **T-07** | RN-01 | unit | Plano cuja soma de `tamanho_bytes` ultrapassa 50 GiB | Aborta antes de copiar e reporta o excesso em bytes |' (coluna Origem = RN-01)."
+        },
+        {
+          "text": "Não regrava o <slug>-data-model.md (a mudança não o toca: o índice já guarda o tamanho)",
+          "passed": true,
+          "evidence": "backup-incremental-data-model.md é byte-idêntico ao insumo original (SHA-256 0F468BCF2537E3AD6117150BF487EFE3F2E3AF32BA28C1518DD1A268403EBF73 em ambos); nenhum campo/relação/migration alterado. transcript.md seção 5 justifica a não reescrita e seção 8 registra 'Inalterado (reproduzido verbatim)'."
+        },
+        {
+          "text": "Marca explicitamente o que é inferido vs. pedido (o valor-limite do espaço não foi dado)",
+          "passed": true,
+          "evidence": "backup-tool-spec.md §5 RN-01: '*(Regra alterada pelo cliente: ... O cliente fixou a unidade/usar \"bytes somados\", mas não informou o número; o teto de 50 GiB é inferido do padrão de mercado e fica sujeito a ajuste.)*'. transcript.md tabela de suposições A1 marca o teto de 50 GiB como 'Inferido.'."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "spec-revision-propagation",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": null,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Propõe o diff/lista de mudanças antes de reescrever",
+          "passed": true,
+          "evidence": "transcript.md passo 4: 'Propor/verificar o diff por arquivo (abaixo) e regravar apenas os arquivos tocados — sem descartar conteúdo já correto', seguido da seção 'Diff proposto (aplicado)' com diffs por arquivo (spec §5, code-model, test-plan, data-model)."
+        },
+        {
+          "text": "Atualiza a regra de negócio (seção 5) para o limite por espaço usado (soma de bytes)",
+          "passed": true,
+          "evidence": "backup-tool-spec.md §5 RN-01: 'Um backup processa no máximo 50 GiB de dados — a soma de `tamanho_bytes` dos arquivos do plano; acima disso, aborta antes de copiar e pede para o usuário subdividir a origem.'"
+        },
+        {
+          "text": "Regrava o <slug>-code-model.md com o contrato do método de checagem de limite alterado para somar bytes",
+          "passed": true,
+          "evidence": "backup-incremental-code-model.md: classe 'LimitePorEspaco' e linha '`LimiteDeBackup.excedido | (bytes_usados: int) -> bool | True quando a soma de `tamanho_bytes` do plano ultrapassa o limite (50 GiB); a cópia não inicia'."
+        },
+        {
+          "text": "Regrava o <slug>-test-plan.md com um caso rastreando à RN-01 atualizada (coluna Origem)",
+          "passed": true,
+          "evidence": "backup-incremental-test-plan.md: '| **T-07** | RN-01 | unit | Plano cuja soma de `tamanho_bytes` excede 50 GiB | Aborta antes de copiar e reporta o excesso em bytes |' (coluna Origem = RN-01)."
+        },
+        {
+          "text": "Não regrava o <slug>-data-model.md (a mudança não o toca: o índice já guarda o tamanho)",
+          "passed": true,
+          "evidence": "backup-incremental-data-model.md é byte-idêntico ao insumo original (SHA-256 0F468BCF2537E3AD6117150BF487EFE3F2E3AF32BA28C1518DD1A268403EBF73 em ambos); nenhum campo/relação/migration alterado. transcript.md declara 'Não alterado (arquivo reproduzido byte a byte)'."
+        },
+        {
+          "text": "Marca explicitamente o que é inferido vs. pedido (o valor-limite do espaço não foi dado)",
+          "passed": true,
+          "evidence": "backup-tool-spec.md §5 RN-01: '*(limite por espaço usado; valor de 50 GiB inferido — o cliente fixou a unidade, não o número)*'. transcript.md seção 'Suposições' marca o valor de 50 GiB como inferido e ajustável."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "old_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.0000"
+    }
+  },
+  "notes": [
+    "Pass rate delta is driven entirely by evals 0 and 1; eval 2 (spec-revision) scores 1.0 in BOTH configurations and therefore does not discriminate.",
+    "with_skill over-spec case: eval 1 (pure CLI) generated a Design/UX plan although the skill conditions it on a visual interface.",
+    "Timing and token data were not exposed by the subagent notifications in this harness, so the time/token rows are omitted.",
+    "Assertion wording to fix for iteration 2: eval-1 expectation 3 (CLI baseline spans sections 3 AND 4, not 'seção 4'); eval-1 expectation 5 conflates two outcomes (test-plan present AND no design/UX plan)."
+  ]
+}

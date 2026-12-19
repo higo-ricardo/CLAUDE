@@ -1,0 +1,66 @@
+{
+  "expectations": [
+    {
+      "text": "A spec principal contém as 10 seções na ordem, ou marca explicitamente 'não se aplica, porque X'",
+      "passed": true,
+      "evidence": "`propostaflow-spec.md` traz 'Título + parágrafo de abertura' e as seções 1-10 na ordem exata: 1. Visão, 2. ADRs, 3. Requisitos Funcionais, 4. Requisitos Não Funcionais, 5. Regras de Negócio e Casos de Borda, 6. Design e UX, 7. Arquitetura, 8. Modelagem de Código, 9. Modelagem de Dados, 10. Estratégia de Entregas por Fases (Milestones). As subseções condicionais trazem nota literal: 2.6 API — 'Não se aplica, porque o PropostaFlow é um app desktop de usuário único: não há servidor nem clientes externos'; 2.7 PWA — 'Não se aplica, porque o PropostaFlow é um aplicativo desktop (Flet), não uma aplicação web instalável'."
+    },
+    {
+      "text": "A seção 2 cobre as 8 etapas de ADR usando tabela | ADR | Decisão | Motivo |",
+      "passed": true,
+      "evidence": "Seção 2 cobre as 8 etapas fixas: 2.1 Onboarding, 2.2 Setup Inicial, 2.3 Componentes, 2.4 Frontend, 2.5 Backend, 2.6 API (n/a), 2.7 PWA (n/a), 2.8 Testes. As etapas com ADRs usam o esqueleto pedido `| ADR | Decisão | Motivo |`, com ADR-1..ADR-18 (ex.: '| **ADR-12** | **Um único módulo** `agents/provedor.py` é a única camada de orquestração... | Nenhum loop manual de fases em Python competindo com a decisão do modelo... |')."
+    },
+    {
+      "text": "Há pelo menos um ADR específico de sistema agêntico (camada única de orquestração e/ou isolamento do client do provedor)",
+      "passed": true,
+      "evidence": "ADR-12 (etapa 2.5 Backend): 'Um único módulo `agents/provedor.py` é a única camada de orquestração e a única que importa o SDK de IA (`openai-agents`); o resto do app só vê a interface `ServicoIA`.' Complementado por ADR-13 (compatibilidade multi-provedor via `base_url`), ADR-16 (orçamento MAX_TURNOS/TOKEN_MAXIMO), ADR-17 (prompt-injection) e ADR-18 (observabilidade)."
+    },
+    {
+      "text": "Cada RF e NFR tem critério de aceite concreto, com itens inferidos sinalizados como inferidos",
+      "passed": true,
+      "evidence": "Seção 3 usa `| ID | Requisito | Origem | Critério de aceite |`; cada RF tem critério concreto e observável (RF-03: 'Config válida retorna \"conexão ok\" em < 10s'; RF-12: 'Busca por substring retorna resultados em < 300ms para 1.000 propostas') e Origem marcada [P]/[I] com legenda ('[P] = pedido explicitamente pelo usuário; [I] = inferido do padrão de mercado'). Seção 4 dá a cada NFR uma regra concreta e checável (ex.: 'Em idle ... consome < 150 MB de RAM e ~0% de CPU'; 'Abertura do app < 3s'; 'resumo de uma thread de até 20 mensagens conclui em < 60s ou aborta'). Ressalva: as linhas de NFR não têm marcador individual de 'inferido' (a convenção de inferência é sinalizada no bloco de premissas do topo e na legenda da seção 3)."
+    },
+    {
+      "text": "Foram gerados os 4 planos separados: design-ux, code-model, data-model, test-plan",
+      "passed": true,
+      "evidence": "Quatro arquivos separados existem em outputs: `propostaflow-design-ux.md`, `propostaflow-code-model.md`, `propostaflow-data-model.md`, `propostaflow-test-plan.md` (além de `propostaflow-spec.md`)."
+    },
+    {
+      "text": "A seção 7 (Arquitetura) traz só árvore de alto nível; a árvore detalhada aparece apenas em code-model",
+      "passed": true,
+      "evidence": "Seção 7 mostra apenas pastas/módulos de alto nível ('ui/', 'core/', 'agents/', 'integrations/', 'data/', 'config/', 'tests/') e declara: 'A árvore de arquivos detalhada é responsabilidade única de `propostaflow-code-model.md`.' A árvore arquivo-por-arquivo aparece somente em `propostaflow-code-model.md`, sob '## Árvore de Arquivos Detalhada' (com comentários por arquivo)."
+    },
+    {
+      "text": "O plano de testes tem coluna 'Origem' e cada caso rastreia a um RF/NFR/Regra/Caso de Borda ou método",
+      "passed": true,
+      "evidence": "`propostaflow-test-plan.md` usa `| ID | Origem | Tipo | Cenário | Resultado esperado |`. Todos os 26 casos têm Origem rastreável, ex.: T-02 'NFR Segurança (segredos)', T-03 'RN-01 / `ServicoPropostas.criar`', T-09 'Caso de Borda (Message-ID duplicado)', T-16 'Caso de Borda (prompt-injection) / `ProvedorOpenAI.resumir_thread`'. Há ainda seção 'Rastreabilidade resumida' mapeando todos os 10 Casos de Borda e os métodos centrais."
+    },
+    {
+      "text": "Cada Milestone tem 'O que o usuário vê' observável + comando de verificação + critério de aceite",
+      "passed": true,
+      "evidence": "Marcos 1-6 (seção 10) têm os três blocos. Ex.: Marco 1 — '**O que o usuário vê:**' com bloco bash (`uv run propostaflow` → 'abre uma janela Flet com a barra lateral...'), '**Comando de verificação:**' (`uv run pytest tests/integration/test_database_bootstrap.py -q`) e '**Critério de aceite:**' com bullets ('A janela abre em < 3s e a navegação entre as 4 abas funciona.'). Padrão idêntico nos Marcos 2-6, cada um referenciando os planos."
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "A seção 2 cobre as 8 etapas de ADR usando tabela | ADR | Decisão | Motivo |",
+        "reason": "Passa apesar de a etapa 2.8 (Testes) ser prosa, sem a tabela `| ADR | Decisão | Motivo |` — a assertion não distingue 'etapa coberta' de 'etapa coberta no formato de ADR'. Considere exigir a tabela (ou nota n/a) em cada uma das 8 etapas."
+      },
+      {
+        "assertion": "Cada RF e NFR tem critério de aceite concreto, com itens inferidos sinalizados como inferidos",
+        "reason": "O trecho 'sinalizados como inferidos' só é verificável para RF/RN; as linhas de NFR (seção 4) não trazem marcador de origem/inferência. A assertion passa no conjunto, mas não isola esse gap — vale checar explicitamente a marcação de inferido por NFR."
+      },
+      {
+        "reason": "Nenhuma assertion cobre qualidade de conteúdo (ex.: coerência entre ADRs e seção 7, ou se os casos de teste realmente cobrem os Casos de Borda). Um output poderia ter a estrutura certa e conteúdo fraco e ainda assim passar em quase tudo."
+      }
+    ],
+    "overall": "8/8 com evidência genuína: o output segue o template da skill (10 seções na ordem, 8 etapas de ADR, planos separados, árvore detalhada só no code-model, plano de testes rastreável, marcos testáveis). Gaps menores não assertados: NFRs sem marcador de inferido e etapa 2.8 sem tabela de ADR."
+  }
+}

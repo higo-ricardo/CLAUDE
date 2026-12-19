@@ -1,0 +1,23 @@
+[
+  {
+    "id": "pequena",
+    "idade_min": 0,
+    "idade_max": 2,
+    "clause_pt": "traço extragrosso e poucas áreas de colorir por página (ideal para mãos pequenas)",
+    "clause_en": "extra-thick outlines and few colorable areas per page (ideal for small hands)"
+  },
+  {
+    "id": "media",
+    "idade_min": 3,
+    "idade_max": 5,
+    "clause_pt": "traço médio-grosso e áreas de colorir de tamanho médio",
+    "clause_en": "medium-thick outlines and medium-sized colorable areas"
+  },
+  {
+    "id": "grande",
+    "idade_min": 6,
+    "idade_max": 99,
+    "clause_pt": "traço um pouco mais fino, permitindo áreas de colorir menores e mais numerosas",
+    "clause_en": "slightly finer outlines, allowing smaller and more numerous colorable areas"
+  }
+]

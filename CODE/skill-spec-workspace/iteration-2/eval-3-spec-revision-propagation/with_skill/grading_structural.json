@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "Propõe o diff/lista de mudanças antes de reescrever",
+      "passed": true,
+      "evidence": "transcript menciona diff"
+    },
+    {
+      "text": "Atualiza a regra de negócio (seção 5) para o limite por espaço usado (soma de bytes)",
+      "passed": true,
+      "evidence": "regra atualizada para soma de bytes"
+    },
+    {
+      "text": "Regrava o code-model com o contrato do método de checagem de limite alterado para somar bytes",
+      "passed": true,
+      "evidence": "code-model presente=True; menciona bytes/soma=True"
+    },
+    {
+      "text": "Regrava o test-plan com um caso rastreando à RN-01 atualizada (coluna Origem)",
+      "passed": true,
+      "evidence": "test-plan presente=True; rastreia RN-01=True"
+    },
+    {
+      "text": "Não regrava o data-model (a mudança não o toca: o índice já guarda o tamanho)",
+      "passed": false,
+      "evidence": "data-model foi regravado"
+    },
+    {
+      "text": "Marca explicitamente o que é inferido vs. pedido (o valor-limite do espaço não foi dado)",
+      "passed": true,
+      "evidence": "marcação 'inferido' presente"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 1,
+    "total": 6,
+    "pass_rate": 0.8333
+  }
+}

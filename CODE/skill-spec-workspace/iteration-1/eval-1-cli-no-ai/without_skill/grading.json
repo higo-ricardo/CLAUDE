@@ -1,0 +1,47 @@
+{
+  "expectations": [
+    {
+      "text": "A spec contém as 10 seções na ordem (não aplicáveis marcadas)",
+      "passed": false,
+      "evidence": "SPEC.md follows an arbitrary 11-section structure, not the skill's fixed 10: '1. Objetivo e não-objetivos', '2. Glossário', '3. Requisitos funcionais', '4. Requisitos não funcionais', '5. Modelo de dados', '6. Interface de linha de comando (detalhada)', '7. Fluxo de execução de run', '8. Estrutura de código sugerida', '9. Estratégia de testes', '10. Riscos e decisões em aberto', '11. Critérios de aceitação'. There is no ADRs section, no 'Regras de Negócio e Casos de Borda' section, no Design/UX section, no Milestones section, and no 'não se aplica' markers. The prescribed template order is absent."
+    },
+    {
+      "text": "Nenhuma seção ou ADR trata de agentes, handoffs, MAX_TURNOS ou client de IA (sem over-spec)",
+      "passed": true,
+      "evidence": "A grep for handoff|MAX_TURNOS|OpenAI|Anthropic|agentic|multiagente|cliente de IA|embedding|prompt across the without_skill outputs returned no matches. The only AI-related text is scope exclusions in the non-goals: SPEC.md line 8 'Escopo explícito: sem IA, sem nuvem, sem dependências de serviços externos' and '1.2 Não-objetivos ... Não usa IA de forma alguma.' These are out-of-scope statements (and RNF-1 'Sem pacotes de terceiros, sem IA, sem chamadas de rede'), not real spec content about agents/clients, so they do not count as over-spec."
+    },
+    {
+      "text": "A seção 4 usa o baseline da categoria CLI (--help, exit codes distintos, modo não-interativo, saída máquina-legível)",
+      "passed": false,
+      "evidence": "Section 4 (RNF) only partially reflects the CLI baseline and omits key items. Present: exit codes (RNF-6 table 0–4) and a '-q/--quiet' flag. Missing: no '--help' requirement anywhere (grep for --help returned nothing); no machine-readable output contract (no '--json' anywhere — '-q/--quiet' appears only as RNF-5 logging verbosity: '-v/--verbose (repetível) e -q/--quiet'); and no non-interactive mode requirement (grep for 'interativo' returned no matches). The baseline items --help, non-interactive mode and a machine-readable/--json output are absent."
+    },
+    {
+      "text": "As seções 2.6 (API) e 2.7 (PWA) são marcadas 'não se aplica, porque X'",
+      "passed": false,
+      "evidence": "SPEC.md has no ADR structure at all, so there are no sections 2.6/2.7. Section 2 is 'Glossário' (a term table). There is no API subsection and no PWA subsection, and no 'não se aplica, porque X' note anywhere in the document."
+    },
+    {
+      "text": "Há plano <slug>-test-plan.md; não há plano de Design/UX (sem interface visual)",
+      "passed": false,
+      "evidence": "First clause fails: no separate <slug>-test-plan.md file exists. The outputs directory contains only SPEC.md and transcript.md; testing is a sub-part of the main document ('9. Estratégia de testes', SPEC.md lines 323-333), without a slug-prefixed plan file. (The second clause happens to hold — no design/UX plan was produced — but the combined expectation fails on the missing test-plan file.)"
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 4,
+    "total": 5,
+    "pass_rate": 0.2
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "A seção 4 usa o baseline da categoria CLI (--help, exit codes distintos, modo não-interativo, saída máquina-legível)",
+        "reason": "This assertion is doing real work here: RUN B produced a plausible, readable backup-tool spec yet omitted three of the four CLI-baseline items (--help, non-interactive mode, --json). It cleanly separates baseline quality. Keep it, but split the four signals into separate sub-assertions so partial compliance (RUN B's exit-code table) is visible rather than folded into one pass/fail."
+      },
+      {
+        "reason": "The eval's premise (no over-spec for a non-AI CLI) was not violated by the baseline run at all — RUN B's failure mode was structural incompleteness (no 10-section template, no ADRs, no separate plans, no CLI baseline), not AI scope creep. Consider adding an assertion that the spec is delivered as the multi-file set (spec + test plan), which the baseline run also misses — it would reinforce the structural discrimination."
+      }
+    ],
+    "overall": "RUN B (without_skill) fails 4 of 5 expectations. It ignores the skill's fixed 10-section template and ADR structure entirely (custom 11-section layout), never marks API/PWA as not-applicable, delivers no separate <slug>-test-plan.md, and covers only one of the four CLI-baseline items. It passes only the no-AI-over-spec check (trivially, since it contains no agent/AI content beyond exclusion statements). The contrast with RUN A (4/5) is a clear, discriminating signal that the skill drives correct structure and baseline coverage."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "total_tokens": null,
+  "duration_ms": null,
+  "total_duration_seconds": null,
+  "note": "Timing tokens/duration não foram expostos pela notificação do subagente neste harness.",
+  "run": "eval-1-cli-no-ai/without_skill",
+  "status": "completed"
+}

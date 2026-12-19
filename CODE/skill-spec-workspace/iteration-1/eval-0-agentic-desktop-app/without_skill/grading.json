@@ -1,0 +1,62 @@
+{
+  "expectations": [
+    {
+      "text": "A spec principal contém as 10 seções na ordem, ou marca explicitamente 'não se aplica, porque X'",
+      "passed": false,
+      "evidence": "Não existe spec única de 10 seções. As saídas são `00-leia-me.md`, `01-arquitetura.md`, `02-modelo-de-dados.md`, `03-agentes-de-ia.md`, `04-plano-de-implementacao.md`, `05-decisoes-e-riscos.md`, organizadas por assunto (arquitetura/dados/agentes/plano/riscos), não pela ordem fixa '1. Visão ... 10. Milestones'. Não há qualquer nota 'não se aplica, porque X'."
+    },
+    {
+      "text": "A seção 2 cobre as 8 etapas de ADR usando tabela | ADR | Decisão | Motivo |",
+      "passed": false,
+      "evidence": "Não há seção 2 com as 8 etapas de ADR. Os ADRs estão em `05-decisoes-e-riscos.md` §A ('Registro de decisões (ADR resumido)') com o cabeçalho `| # | Decisão | Contexto | Consequência |` e IDs D1-D10 — formato e colunas diferentes do exigido (`| ADR | Decisão | Motivo |`), e sem as etapas Onboarding/Setup Inicial/Componentes/Frontend/Backend/API/PWA/Testes."
+    },
+    {
+      "text": "Há pelo menos um ADR específico de sistema agêntico (camada única de orquestração e/ou isolamento do client do provedor)",
+      "passed": true,
+      "evidence": "`05-decisoes-e-riscos.md` §A, D5: '**Provider de LLM atrás de interface (com `ollama` local)** | Privacidade/custo/offline | Troca de modelo sem tocar no domínio' — ADR que isola o client do provedor. Detalhado em `03-agentes-de-ia.md` §1: `class LLMProvider(Protocol): ...` com implementações `openai_compat`, `ollama`, `anthropic` e a nota 'Config escolhe o provider; trocar de modelo **não** toca em `domain/`.' (Atende o ramo 'isolamento do client do provedor'.)"
+    },
+    {
+      "text": "Cada RF e NFR tem critério de aceite concreto, com itens inferidos sinalizados como inferidos",
+      "passed": false,
+      "evidence": "Não há seção de Requisitos Funcionais nem de Requisitos Não Funcionais. Não existem RF-XX/NFR com critério de aceite por item; o que há são critérios por fase em `04-plano-de-implementacao.md` ('**Aceite:** rodar \"sincronizar\" baixa e-mails reais...'), sem IDs de requisito nem marcação de 'inferido' vs. 'pedido'."
+    },
+    {
+      "text": "Foram gerados os 4 planos separados: design-ux, code-model, data-model, test-plan",
+      "passed": false,
+      "evidence": "Somente o plano de dados existe como artefato próprio: `02-modelo-de-dados.md`. Não há arquivo design-ux (as telas aparecem em `01-arquitetura.md` §9, sem wireframes ASCII nem seção 'Fluxos de Usuário'), não há code-model dedicado (a árvore está em `01-arquitetura.md` §8, sem Protocolos/Classes/Métodos Centrais/Design Patterns/Ordem de Implementação), e não há test-plan (apenas menções a testes em `01` §8 e `03` §12)."
+    },
+    {
+      "text": "A seção 7 (Arquitetura) traz só árvore de alto nível; a árvore detalhada aparece apenas em code-model",
+      "passed": false,
+      "evidence": "Não existe 'seção 7 (Arquitetura)' nem arquivo code-model. A árvore detalhada, arquivo-por-arquivo, aparece em `01-arquitetura.md` §8 'Estrutura do projeto (proposta)' (ex.: `db/repositories/{messages,clients,proposals,jobs,agent_results,summaries,tasks}.py`), sem a separação alto nível (spec) vs. detalhada (code-model)."
+    },
+    {
+      "text": "O plano de testes tem coluna 'Origem' e cada caso rastreia a um RF/NFR/Regra/Caso de Borda ou método",
+      "passed": false,
+      "evidence": "Não existe arquivo de plano de testes, portanto não há tabela de casos de teste, coluna 'Origem' nem rastreabilidade de casos a RF/NFR/Regra/Caso de Borda/método."
+    },
+    {
+      "text": "Cada Milestone tem 'O que o usuário vê' observável + comando de verificação + critério de aceite",
+      "passed": false,
+      "evidence": "As 'Fases' em `04-plano-de-implementacao.md` trazem checklists e um texto de aprovação ('**Critério de saída:** os quatro spikes funcionam...' na Fase 0; '**Aceite:** ...' nas Fases 1-4), mas nenhuma fase tem o bloco 'O que o usuário vê' nem um 'comando de verificação' (não há comando testável do tipo `uv run pytest ...`; a menção '`test_threading.py` verde' não é um comando)."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 7,
+    "total": 8,
+    "pass_rate": 0.125
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Há pelo menos um ADR específico de sistema agêntico (camada única de orquestração e/ou isolamento do client do provedor)",
+        "reason": "Passou apenas pelo ramo 'isolamento do client do provedor' (D5 + `LLMProvider` Protocol). A assertion é satisfeita por um ADR genérico de abstração de provider, então sozinha não discrimina quem realmente trata orquestração agêntica — considere exigir a camada única de orquestração explicitamente."
+      },
+      {
+        "reason": "As assertions 1/2/5/6/7 são todas falhas estruturais no baseline, o que é esperado (o baseline não usa o formato da skill). Para o eval discriminar melhor, seria útil medir também a QUALIDADE do conteúdo do baseline (ex.: o DDL/FTS5 de `02-modelo-de-dados.md` é substancialmente mais detalhado que o data-model do run com skill) — hoje a estrutura domina e o mérito de conteúdo não é capturado."
+      }
+    ],
+    "overall": "Baseline (1/8): não segue o formato da skill — não há spec de 10 seções, nem seção 2 com as 8 etapas de ADR, nem planos separados design-ux/code-model/test-plan, nem plano de testes rastreável, nem critérios por RF/NFR, nem marcos com comando de verificação. Só passa a assertion 3 (ADR de isolamento do provider, D5). Vale notar que o baseline tem conteúdo técnico robusto (schema SQLite/FTS5, fila de jobs, evals de IA) que as assertions atuais não premiam."
+  }
+}

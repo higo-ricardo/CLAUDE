@@ -1,0 +1,78 @@
+{
+  "expectations": [
+    {
+      "text": "A spec contém as 10 seções na ordem (seções não aplicáveis marcadas explicitamente)",
+      "passed": true,
+      "evidence": "backup-incremental-spec.md lista 1. Visão, 2. ADRs (2.1–2.8), 3. RF, 4. NFR, 5. Regras/Casos, 6. Design e UX, 7. Arquitetura, 8. Modelagem de Código, 9. Modelagem de Dados, 10. Milestones; 2.4/2.6/2.7 marcadas 'NÃO se aplica'."
+    },
+    {
+      "text": "Nenhuma seção ou ADR trata de agentes, handoffs, MAX_TURNOS ou client de IA (sem over-spec). Meta/negative mentions (compliance note \"no AI reference file consulted\", scope exclusion) do NOT count.",
+      "passed": true,
+      "evidence": "Menções a IA/LLM aparecem apenas como exclusão de escopo ('sem qualquer recurso de IA/LLM') e como premissa 'sem IA'; nenhum ADR/seção modela agente, handoff, MAX_TURNOS ou client de IA."
+    },
+    {
+      "text": "As seções 3 e 4 refletem o baseline CLI (--help, exit codes distintos, modo não-interativo, saída máquina-legível)",
+      "passed": true,
+      "evidence": "Seção 3: RF-10 (--help com exemplo). Seção 4: NFRs 'Saída máquina-legível', 'Código de saída' (0/1/2/3), 'Modo não-interativo'; os 4 marcadores estão presentes distribuídos entre as Seções 3 e 4."
+    },
+    {
+      "text": "As seções 2.6 (API) e 2.7 (PWA) são marcadas 'não se aplica, porque X'",
+      "passed": true,
+      "evidence": "2.6: 'NÃO se aplica, porque não há API de rede...'. 2.7: 'NÃO se aplica, porque não é PWA nem aplicação web...'."
+    },
+    {
+      "text": "Há plano <slug>-test-plan.md",
+      "passed": true,
+      "evidence": "Arquivo backup-incremental-test-plan.md presente (5384 bytes) com T-01…T-20 e coluna Origem."
+    },
+    {
+      "text": "Não há plano de Design/UX separado para um CLI puro (a seção 6 fica inline na spec)",
+      "passed": true,
+      "evidence": "Nenhum arquivo *-design-ux.md no diretório de outputs; a Seção 6 permanece na spec principal. Observação: seu conteúdo é apenas 'NÃO se aplica' (sem UX de terminal inline), mas a asserção testa a ausência de plano separado."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "claims": [
+    {
+      "claim": "Python 3.11+ e Click como framework de CLI",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Premissa 3 e ADR-3 da spec."
+    },
+    {
+      "claim": "Estratégia de testes em 3 camadas com cobertura 85% em core/",
+      "type": "quality",
+      "verified": true,
+      "evidence": "Seção 2.8 e test-plan descrevem unit/integration/e2e e meta 85%."
+    },
+    {
+      "claim": "Nenhuma referência condicional de IA foi lida",
+      "type": "process",
+      "verified": true,
+      "evidence": "Transcript afirma que agentic-systems.md e python-ai-api.md não foram lidos."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Não há plano de Design/UX separado para um CLI puro (a seção 6 fica inline na spec)",
+        "reason": "old_skill marca a Seção 6 como 'não se aplica' e não descreve a UX de terminal inline, contrariando a regra da skill ('CLI: descreva-a inline na seção 6'). A asserção atual só checa ausência de arquivo, então passa um output mais fraco. Sugestão: verificar que a Seção 6 contém superfície de comandos/exit codes."
+      },
+      {
+        "assertion": "As seções 3 e 4 refletem o baseline CLI (--help, exit codes distintos, modo não-interativo, saída máquina-legível)",
+        "reason": "old_skill concentra --help na Seção 3 e os demais marcadores na Seção 4, e sua tabela de exit codes tem apenas 4 códigos (0/1/2/3) contra ~10 do with_skill. A asserção passa, mas não mede riqueza/alinhameto do baseline. Considere asserção mais específica sobre RF de --help/exit codes/non-interactive/machine-readable."
+      }
+    ],
+    "overall": "old_skill também passa as 6 asserções, ou seja, os evals atuais não distinguem a versão antiga da nova. As diferenças reais (UX inline na Seção 6, riqueza do baseline CLI, granularidade de exit codes) ficam fora do escopo das asserções."
+  }
+}

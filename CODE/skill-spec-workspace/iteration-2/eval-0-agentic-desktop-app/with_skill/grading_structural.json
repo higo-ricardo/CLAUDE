@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "A spec principal contém as 10 seções na ordem, ou marca explicitamente 'não se aplica, porque X'",
+      "passed": true,
+      "evidence": "arquivo principal=propostas-freelancer-spec.md; 10 seções presentes=True, em ordem=True"
+    },
+    {
+      "text": "A seção 2 cobre as 8 etapas de ADR usando tabela | ADR | Decisão | Motivo |",
+      "passed": true,
+      "evidence": "cabeçalho ADR/Decisão/Motivo encontrado"
+    },
+    {
+      "text": "Foram gerados os 4 planos separados: design-ux, code-model, data-model, test-plan",
+      "passed": true,
+      "evidence": "planos encontrados={'design-ux': True, 'code-model': True, 'data-model': True, 'test-plan': True}"
+    },
+    {
+      "text": "A seção 7 traz só árvore de alto nível; a árvore detalhada aparece apenas em code-model",
+      "passed": true,
+      "evidence": "code-model contém 'Árvore de Arquivos Detalhada'"
+    },
+    {
+      "text": "O plano de testes tem coluna 'Origem' e casos rastreáveis",
+      "passed": true,
+      "evidence": "coluna 'Origem' presente"
+    },
+    {
+      "text": "Cada Milestone tem 'O que o usuário vê' observável + comando de verificação + critério de aceite",
+      "passed": true,
+      "evidence": "marcadores de milestone presentes"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

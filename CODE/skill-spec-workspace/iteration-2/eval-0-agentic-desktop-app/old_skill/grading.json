@@ -1,0 +1,70 @@
+{
+  "expectations": [
+    {
+      "text": "A spec principal contém as 10 seções na ordem, ou marca explicitamente 'não se aplica, porque X'",
+      "passed": true,
+      "evidence": "proposta-tracker-spec.md traz as seções 1–10 em ordem; 2.6 (API) e 2.7 (PWA) marcadas 'Não se aplica, porque...' (linhas 181–196)."
+    },
+    {
+      "text": "A seção 2 cobre as 8 etapas de ADR usando tabela | ADR | Decisão | Motivo |",
+      "passed": true,
+      "evidence": "Subseções 2.1–2.5 e 2.8 usam a tabela '| ADR | Decisão | Motivo |'; 2.6 e 2.7 são marcadas 'não se aplica' em vez de tabela."
+    },
+    {
+      "text": "Há pelo menos um ADR específico de sistema agêntico (camada única de orquestração e/ou isolamento do client do provedor)",
+      "passed": true,
+      "evidence": "ADR-12 ('A camada agentes é a única que decide o fluxo agêntico') e ADR-20 ('Isolamento do client do provedor')."
+    },
+    {
+      "text": "Cada RF e NFR tem critério de aceite concreto, com itens inferidos sinalizados como inferidos",
+      "passed": true,
+      "evidence": "RF-01..RF-18 têm coluna 'Critério de aceite'; NFRs têm coluna 'Critério de aceite' com condições testáveis; itens inferidos marcados com (inferido)."
+    },
+    {
+      "text": "Foram gerados os 4 planos separados: design-ux, code-model, data-model, test-plan",
+      "passed": true,
+      "evidence": "Arquivos presentes: proposta-tracker-design-ux.md, proposta-tracker-code-model.md, proposta-tracker-data-model.md e proposta-tracker-test-plan.md."
+    },
+    {
+      "text": "A seção 7 (Arquitetura) traz só árvore de alto nível; a árvore detalhada aparece apenas em code-model",
+      "passed": true,
+      "evidence": "Seção 7 mostra apenas pacotes de alto nível (principal.py, ui/, aplicacao/, agentes/, dominio/, infra/, tests/) e remete a árvore detalhada a proposta-tracker-code-model.md."
+    },
+    {
+      "text": "O plano de testes tem coluna 'Origem' e cada caso rastreia a um RF/NFR/Regra/Caso de Borda ou método",
+      "passed": true,
+      "evidence": "proposta-tracker-test-plan.md tem coluna 'Origem'; T-01..T-38 rastreiam a RF/NFR/RN/Caso de Borda ou método (ex.: T-38 → NFR manutenibilidade/ADR-20, T-33 → `OrquestradorAgente.analisar_thread`/ADR-25)."
+    },
+    {
+      "text": "Cada Milestone tem 'O que o usuário vê' observável + comando de verificação + critério de aceite",
+      "passed": true,
+      "evidence": "Marcos 1–6 contêm 'O que o usuário vê' (com comando executável), 'Comando de verificação' e 'Critério de aceite' (ex.: Marco 3, linhas 464–487)."
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "A spec principal contém as 10 seções na ordem, ou marca explicitamente 'não se aplica, porque X'",
+        "reason": "Verificar apenas a presença/ordem das seções não garante conteúdo substantivo; um arquivo com cabeçalhos vazios passaria. Sugere-se exigir conteúdo mínimo por seção ou checagem de subseções obrigatórias."
+      },
+      {
+        "assertion": "Cada RF e NFR tem critério de aceite concreto, com itens inferidos sinalizados como inferidos",
+        "reason": "A asserção não distingue critério mensurável de texto genérico ('funciona bem' passaria). Sugere-se verificar a presença de limiar numérico ou condição testável em cada critério de aceite."
+      },
+      {
+        "assertion": "O plano de testes tem coluna 'Origem' e cada caso rastreia a um RF/NFR/Regra/Caso de Borda ou método",
+        "reason": "Presença da coluna não garante que cada valor de 'Origem' corresponda a um identificador real (ex.: 'N/A' passaria). Sugere-se validar que todo valor case com um RF/NFR/RN/CB/método declarado nas seções 3–5 ou no code-model."
+      },
+      {
+        "reason": "Nenhuma asserção verifica a profundidade dos ADRs agênticos (ex.: valor de MAX_TURNOS, mecanismo de isolamento testável por varredura de imports), o que permitiria um ADR superficial passar."
+      }
+    ],
+    "overall": "Ambas as runs atendem às 8 asserções estruturais; as asserções são majoritariamente estruturais e não discriminam qualidade de conteúdo entre os runs. Sugere-se adicionar checagens de conteúdo/mensurabilidade para torná-las mais discriminantes."
+  }
+}

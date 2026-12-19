@@ -1,0 +1,53 @@
+{
+  "expectations": [
+    {
+      "text": "Propõe o diff/lista de mudanças antes de reescrever",
+      "passed": true,
+      "evidence": "transcript.md passo 3 'Proposta do diff/lista de mudanças antes de reescrever (seção 4 deste transcript)' e seção 4 'Diff proposto (antes de reescrever)' com diffs por arquivo (spec §5, code-model, test-plan, data-model) anteriores às regravações."
+    },
+    {
+      "text": "Atualiza a regra de negócio (seção 5) para o limite por espaço usado (soma de bytes)",
+      "passed": true,
+      "evidence": "backup-tool-spec.md §5 RN-01: 'Um backup processa no máximo 50 GiB de dados — a soma de `tamanho_bytes` dos arquivos do plano; quando essa soma ultrapassa o teto, aborta antes de copiar e pede para o usuário subdividir a origem.'"
+    },
+    {
+      "text": "Regrava o <slug>-code-model.md com o contrato do método de checagem de limite alterado para somar bytes",
+      "passed": true,
+      "evidence": "backup-incremental-code-model.md: classe 'LimitePorEspaco' e linha '`LimiteDeBackup.excedido | (bytes_usados: int) -> bool | True quando a soma de `tamanho_bytes` do plano ultrapassa o teto (50 GiB); a cópia não inicia'."
+    },
+    {
+      "text": "Regrava o <slug>-test-plan.md com um caso rastreando à RN-01 atualizada (coluna Origem)",
+      "passed": true,
+      "evidence": "backup-incremental-test-plan.md: '| **T-07** | RN-01 | unit | Plano cuja soma de `tamanho_bytes` ultrapassa 50 GiB | Aborta antes de copiar e reporta o excesso em bytes |' (coluna Origem = RN-01)."
+    },
+    {
+      "text": "Não regrava o <slug>-data-model.md (a mudança não o toca: o índice já guarda o tamanho)",
+      "passed": true,
+      "evidence": "backup-incremental-data-model.md é byte-idêntico ao insumo original (SHA-256 0F468BCF2537E3AD6117150BF487EFE3F2E3AF32BA28C1518DD1A268403EBF73 em ambos); nenhum campo/relação/migration alterado. transcript.md seção 5 justifica a não reescrita e seção 8 registra 'Inalterado (reproduzido verbatim)'."
+    },
+    {
+      "text": "Marca explicitamente o que é inferido vs. pedido (o valor-limite do espaço não foi dado)",
+      "passed": true,
+      "evidence": "backup-tool-spec.md §5 RN-01: '*(Regra alterada pelo cliente: ... O cliente fixou a unidade/usar \"bytes somados\", mas não informou o número; o teto de 50 GiB é inferido do padrão de mercado e fica sujeito a ajuste.)*'. transcript.md tabela de suposições A1 marca o teto de 50 GiB como 'Inferido.'."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "reason": "Ambas as runs (with_skill e old_skill) pontuam 6/6 com evidência equivalente, então esta bateria não discrimina skill nova de skill antiga. A única correção em relação ao grader estrutural foi a expectativa 5: o data-model foi reproduzido byte a byte (hash idêntico ao insumo), o que conta como 'não regravado'."
+      }
+    ],
+    "overall": "Todas as 6 expectativas passam com evidência verificada em arquivo. O grader estrutural havia marcado a expectativa 5 como FAIL por detectar a escrita do arquivo, mas o conteúdo é idêntico ao original, portanto PASS."
+  }
+}

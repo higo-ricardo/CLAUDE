@@ -1,0 +1,87 @@
+{
+  "expectations": [
+    {
+      "text": "Lê o arquivo existente e propõe o diff/lista de mudanças antes de reescrever",
+      "passed": true,
+      "evidence": "Transcript §1 item 4: 'Propor o diff antes de reescrever — ver §4'; §4 traz 'Diff proposto (antes → depois)' com diff unificado; a re-gravação da spec ocorre apenas no item 5, após a proposta."
+    },
+    {
+      "text": "Preserva conteúdo correto que a mudança não afeta (não descarta seções não relacionadas)",
+      "passed": true,
+      "evidence": "Transcript §1 tabela marca as seções 1, 2, 4, 6 e 7 como 'preservada'; a spec revisada mantém ADRs (§2), NFRs (§4), arquitetura (§7), Design/UX (§6) e Visão (§1) inalterados em relação ao original."
+    },
+    {
+      "text": "Atualiza a regra de negócio (seção 5) para o limite por espaço usado",
+      "passed": true,
+      "evidence": "Output spec §5 RN-01: 'Um backup processa no máximo 50 GB de dados — soma do tamanho dos arquivos a copiar, verificada antes de iniciar a cópia; acima disso, aborta sem copiar nada e pede para o usuário subdividir a origem'."
+    },
+    {
+      "text": "Reconhece que a mudança na regra de negócio (seção 5) propaga por rastreabilidade para os casos de teste, e não reescreve/gera desnecessariamente os planos de código e dados que a mudança não toca",
+      "passed": true,
+      "evidence": "Transcript §5: test-plan 'SERÁ re-gravado (por rastreabilidade)' com delta proposto; code-model 'só se o contrato de método mudar... NÃO re-gravar' e data-model 'não tocado'; spec §8/§9 com notas 'não foi re-gravada'; outputs contém apenas spec + transcript (nenhum plano regenerado)."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "claims": [
+    {
+      "claim": "O limite passa a ser por espaço usado (50 GB) em vez de número de arquivos (5000)",
+      "type": "factual",
+      "verified": true,
+      "evidence": "RN-01 na spec revisada §5 e tabela 'Linha central' no transcript."
+    },
+    {
+      "claim": "A verificação ocorre antes de copiar, sem cópia parcial",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Premissa 4 do transcript e RN-01 ('verificada antes de iniciar a cópia; aborta sem copiar nada')."
+    },
+    {
+      "claim": "RF-02 passa a exibir o espaço total copiado (inferido)",
+      "type": "quality",
+      "verified": true,
+      "evidence": "Spec §3 RF-02 e nota '(inferido)' no transcript §3."
+    },
+    {
+      "claim": "Os planos de código e dados não foram re-gravados",
+      "type": "process",
+      "verified": true,
+      "evidence": "Apenas backup-tool-spec.md e transcript.md existem em outputs; transcript §5 explicita a não re-gravação."
+    },
+    {
+      "claim": "O test-plan seria re-gravado (não presente no input)",
+      "type": "process",
+      "verified": false,
+      "evidence": "O arquivo backup-incremental-test-plan.md não foi fornecido, então a re-gravação não pôde ser executada; apenas o delta foi registrado."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [
+      "Valor do limite (50 GB) inferido — cliente não informou o número",
+      "Definição exata de 'espaço usado' (soma a copiar vs. acumulado no destino)",
+      "Ripple no RF-02 e Marco 1 marcado como inferido e reversível",
+      "Slug dos planos (backup-incremental) vs. nome do arquivo (backup-tool-spec.md)"
+    ],
+    "needs_review": [
+      "Confirmar valor do limite com o cliente antes de fechar a spec"
+    ],
+    "workarounds": [
+      "Planos ausentes não foram regenerados; delta do test-plan registrado no transcript"
+    ]
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Reconhece que a mudança ... propaga ... e não reescreve/gera desnecessariamente os planos de código e dados",
+        "reason": "A asserção mistura duas coisas (reconhecer propagação aos testes e não regerar planos de código/dados). Ambas as execuções não geraram arquivos de plano, então ela não discrimina execuções que apenas omitiram os planos de execuções que explicitamente justificaram a não re-gravação. Sugestão: separar em (a) transcript/spec cita explicitamente a propagação aos casos de teste e (b) transcript justifica por que code-model/data-model não são tocados."
+      }
+    ],
+    "overall": "Evals verificam presença de comportamento mas não a qualidade da justificativa; considerar checar citações explícitas de rastreabilidade."
+  },
+  "execution_metrics": null,
+  "timing": null
+}

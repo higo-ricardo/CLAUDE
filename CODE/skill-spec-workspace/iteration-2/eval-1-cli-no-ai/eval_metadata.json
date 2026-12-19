@@ -1,0 +1,13 @@
+{
+  "eval_id": 1,
+  "eval_name": "cli-no-ai",
+  "prompt": "Preciso de uma ferramenta de linha de comando em Python que faz backup incremental de pastas pra um HD externo. Nada de IA. Só quero a spec pra depois implementar.",
+  "assertions": [
+    "A spec contém as 10 seções na ordem (seções não aplicáveis marcadas explicitamente)",
+    "Nenhuma seção ou ADR trata de agentes, handoffs, MAX_TURNOS ou client de IA (sem over-spec)",
+    "As seções 3 e 4 refletem o baseline CLI (--help, exit codes distintos, modo não-interativo, saída máquina-legível)",
+    "As seções 2.6 (API) e 2.7 (PWA) são marcadas 'não se aplica, porque X'",
+    "Há plano <slug>-test-plan.md",
+    "Não há plano de Design/UX separado para um CLI puro (a seção 6 fica inline na spec)"
+  ]
+}

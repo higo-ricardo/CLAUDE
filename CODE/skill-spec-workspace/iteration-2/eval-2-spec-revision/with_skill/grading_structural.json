@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "Lê o arquivo existente e propõe o diff/lista de mudanças antes de reescrever",
+      "passed": true,
+      "evidence": "transcript menciona diff/mudanças"
+    },
+    {
+      "text": "Preserva conteúdo correto que a mudança não afeta (não descarta seções não relacionadas)",
+      "passed": true,
+      "evidence": "conteúdo não relacionado preservado"
+    },
+    {
+      "text": "Atualiza a regra de negócio (seção 5) para o limite por espaço usado",
+      "passed": true,
+      "evidence": "regra reescrita para espaço"
+    },
+    {
+      "text": "Reconhece a propagação por rastreabilidade e não regera planos não afetados",
+      "passed": true,
+      "evidence": "code-model não foi regravado"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

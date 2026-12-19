@@ -1,0 +1,17 @@
+{#
+Template usado por scripts/render_bloco_personagem.py.
+Recebe `personagens`: lista de dicts com os campos nome,
+descricao_visual_completa (e opcionalmente marca_visual_unica); e
+`frases_escala`: lista de frases de proporção entre pares de personagens,
+calculadas a partir de altura_relativa (vazia se só 1 personagem ou se
+faltar o campo).
+Gera uma frase por personagem, na ordem em que foram pedidos, seguida
+das frases de escala quando houver mais de um personagem — pronto para
+colar dentro de um prompt de vídeo 3D.
+#}
+{% for p in personagens -%}
+{{ p.nome }}: {{ p.descricao_visual_completa }}.
+{% endfor -%}
+{% if frases_escala -%}
+Escala relativa: {{ frases_escala | join('; ') }}.
+{% endif -%}

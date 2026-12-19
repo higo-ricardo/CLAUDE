@@ -1,0 +1,88 @@
+{
+  "expectations": [
+    {
+      "text": "Lê o arquivo existente e propõe o diff/lista de mudanças antes de reescrever",
+      "passed": true,
+      "evidence": "Transcript §1 itens 2-3: 'Li a spec existente backup-tool-spec.md e mapeei o que existe vs. o que muda' e 'não reescrevi do zero — preservei todo o conteúdo correto'; §2 'Diff proposto (antes → depois)' apresentado; gravação ocorre apenas no item 5."
+    },
+    {
+      "text": "Preserva conteúdo correto que a mudança não afeta (não descarta seções não relacionadas)",
+      "passed": true,
+      "evidence": "Transcript §1 tabela: seções 1, 2, 3, 4, 6, 7, 8 e 9 marcadas 'Não' (não tocadas); spec revisada mantém Visão, ADRs, RF (exceto ripple nenhum), NFRs, Design/UX, Arquitetura, Modelagem de Código e Dados idênticos ao original."
+    },
+    {
+      "text": "Atualiza a regra de negócio (seção 5) para o limite por espaço usado",
+      "passed": true,
+      "evidence": "Output spec §5 RN-01: 'Um backup copia no máximo 100 GB de dados por execução — o limite é de espaço usado (soma dos tamanhos dos arquivos a copiar), não de número de arquivos. Acima disso, aborta e pede para o usuário subdividir a origem.'"
+    },
+    {
+      "text": "Reconhece que a mudança na regra de negócio (seção 5) propaga por rastreabilidade para os casos de teste, e não reescreve/gera desnecessariamente os planos de código e dados que a mudança não toca",
+      "passed": true,
+      "evidence": "Transcript §5: test-plan 'TOCADO (por rastreamento)' com casos a atualizar/substituir (incluindo substituição do caso '> 5000 arquivos'); code-model e data-model 'NÃO reescrevi' por falta dos arquivos; outputs contém apenas spec + transcript (nenhum plano regenerado)."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "claims": [
+    {
+      "claim": "O limite passa a ser por espaço usado (100 GB) em vez de número de arquivos (5000)",
+      "type": "factual",
+      "verified": true,
+      "evidence": "RN-01 na spec revisada §5."
+    },
+    {
+      "claim": "O limite é verificado antes de qualquer escrita no destino (sem cópia parcial)",
+      "type": "factual",
+      "verified": true,
+      "evidence": "RN-02 na spec revisada §5 e premissa 4 do transcript."
+    },
+    {
+      "claim": "RN-02 (medição) é uma regra adicional decorrente da RN-01",
+      "type": "quality",
+      "verified": true,
+      "evidence": "Transcript §1 justifica RN-02 como 'consequência direta de por espaço'; spec §5 inclui a regra."
+    },
+    {
+      "claim": "Os planos de código e dados não foram re-gravados",
+      "type": "process",
+      "verified": true,
+      "evidence": "Apenas backup-tool-spec.md e transcript.md existem em outputs."
+    },
+    {
+      "claim": "O code-model é 'provavelmente tocado' e o data-model 'a verificar'",
+      "type": "process",
+      "verified": false,
+      "evidence": "Os arquivos não foram fornecidos, então a afirmação não pôde ser verificada; a execução apenas registrou a necessidade de revisão."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [
+      "Valor do limite (100 GB) inferido — cliente não informou o número",
+      "Semântica de 'espaço usado' (leituras A/B/C) não confirmada",
+      "Exit code dedicado para RN-01 não definido",
+      "Limite configurável por flag não introduzido (follow-up)"
+    ],
+    "needs_review": [
+      "Confirmar valor do limite e semântica A/B/C com o cliente",
+      "Revisar code-model e data-model quando os arquivos estiverem disponíveis"
+    ],
+    "workarounds": [
+      "Planos não fornecidos não foram regenerados; efeito a aplicar documentado no transcript §5"
+    ]
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Reconhece que a mudança ... propaga ... e não reescreve/gera desnecessariamente os planos de código e dados",
+        "reason": "A execução antiga (old_skill) hedged sobre code-model/data-model ('provavelmente tocado'/'a verificar') em vez de afirmar que não são tocados, mas não regerou os arquivos. A asserção atual não captura essa diferença de precisão. Sugestão: adicionar critério de que a justificativa de não-propagação para code/data deve ser explícita (não apenas ausência de arquivo)."
+      }
+    ],
+    "overall": "Ambas as execuções satisfazem as asserções; a diferença está na precisão da rastreabilidade (with_skill afirma não-tocado; old_skill deixa em aberto)."
+  },
+  "execution_metrics": null,
+  "timing": null
+}

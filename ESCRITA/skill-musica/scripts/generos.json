@@ -1,0 +1,42 @@
+{
+  "pop_padrao": {
+    "sequencia": ["Verso", "Pré-Refrão", "Refrão", "Verso", "Pré-Refrão", "Refrão", "Ponte", "Refrão"],
+    "observacao": "Forma-padrão da música pop internacional/MPB contemporânea. O pré-refrão cria uma rampa de tensão crescente antes do refrão; a ponte, perto do fim, muda de ângulo (harmônico e/ou de ponto de vista da letra) antes do retorno final."
+  },
+  "verso_refrao_simples": {
+    "sequencia": ["Verso", "Refrão", "Verso", "Refrão", "Ponte", "Refrão"],
+    "observacao": "Versão enxuta do verso-refrão, sem pré-refrão — comum quando o refrão já entra com força total."
+  },
+  "aaba": {
+    "sequencia": ["A", "A", "B", "A"],
+    "observacao": "Forma AABA clássica (\"32 compassos\", 8+8+8+8), típica dos standards de jazz e do Tin Pan Alley. A seção B (\"bridge\"/\"release\") contrasta melodicamente com A antes do retorno final. Rotule as seções como [A 1], [A 2], [B], [A 3] na letra para validar."
+  },
+  "estrofica": {
+    "sequencia": ["Verso", "Verso", "Verso"],
+    "observacao": "Forma estrófica (cada estrofe usa a mesma melodia, sem refrão separado) — comum em canção de raiz, canto de roda, moda de viola. Número de estrofes é livre; a validação aqui só confere se não há seções fora do tipo \"Verso\"."
+  },
+  "samba_cancao": {
+    "sequencia": ["Verso", "Verso", "Refrão", "Verso", "Refrão"],
+    "observacao": "Samba-canção/samba de morro tradicional: duas estrofes narrativas antes do primeiro refrão, depois alterna com estrofes novas. Refrão costuma ser curto e muito repetido nas execuções ao vivo (o script não capta essa repetição em performance, só a estrutura escrita)."
+  },
+  "partido_alto": {
+    "sequencia": ["Refrão", "Verso", "Refrão", "Verso"],
+    "observacao": "Partido-alto: refrão fixo (o \"mote\") que abre e retorna entre estrofes de improviso (partido). Ao escrever, trate os versos como um roteiro-base — na prática são parcialmente improvisados em roda."
+  },
+  "sertanejo_universitario": {
+    "sequencia": ["Verso", "Pré-Refrão", "Refrão", "Verso", "Pré-Refrão", "Refrão"],
+    "observacao": "Sertanejo universitário/moda romântica contemporânea: pré-refrão curto e coloquial que aumenta a tensão emocional antes do refrão-gancho, geralmente com um verso ou grito falado (\"vem!\", \"ô!\") antes da entrada."
+  },
+  "forro_pe_de_serra": {
+    "sequencia": ["Verso", "Refrão", "Verso", "Refrão"],
+    "observacao": "Baião/xote/arrasta-pé: estrofes curtas (geralmente quadras) alternando com um refrão-mote também curto, métrica ligada ao pulso sincopado da sanfona — versos tendem a ser mais curtos (redondilhas) do que no pop."
+  },
+  "funk_carioca": {
+    "sequencia": ["Refrão", "Verso", "Refrão", "Verso", "Refrão"],
+    "observacao": "Refrão-mote muito curto e repetitivo abrindo e fechando blocos de verso em fluxo quase falado — prosódia clássica (tônica em tempo forte) é frequentemente relaxada em favor do groove e da cadência de fala."
+  },
+  "mpb_livre": {
+    "sequencia": ["Verso", "Verso", "Ponte", "Verso"],
+    "observacao": "Estrutura de referência solta para MPB — na prática, MPB costuma fugir de qualquer padrão fixo. Use --validar aqui mais como ponto de partida do que como régua; divergência grande da sequência esperada não é defeito nesse gênero."
+  }
+}

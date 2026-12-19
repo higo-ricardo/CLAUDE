@@ -1,0 +1,11 @@
+{
+  "eval_id": 2,
+  "eval_name": "spec-revision",
+  "prompt": "Aqui está a spec que a gente escreveu semana passada (arquivo backup-tool-spec.md em anexo). O cliente mudou uma regra de negócio: agora o limite de backup é por espaço usado, não por número de arquivos. Atualiza a spec.",
+  "assertions": [
+    "Lê o arquivo existente e propõe o diff/lista de mudanças antes de reescrever",
+    "Preserva conteúdo correto que a mudança não afeta (não descarta seções não relacionadas)",
+    "Atualiza a regra de negócio (seção 5) para o limite por espaço usado",
+    "Reconhece que a mudança na regra de negócio (seção 5) propaga por rastreabilidade para os casos de teste, e não reescreve/gera desnecessariamente os planos de código e dados que a mudança não toca"
+  ]
+}

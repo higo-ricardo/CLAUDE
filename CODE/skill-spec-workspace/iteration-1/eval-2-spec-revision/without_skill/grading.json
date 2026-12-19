@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "Lê o arquivo existente e propõe o diff/lista de mudanças antes de reescrever",
+      "passed": true,
+      "evidence": "A separate artifact outputs/changes.md was produced: '## 1. Diff conceitual (antes → depois)' with explicit 'Antes:' and 'Depois:' blocks for §5 RN-01 ('no máximo 5000 arquivos' → 'no máximo 50 GB de espaço usado (soma dos tamanhos dos arquivos a copiar, isto é, novos + alterados)'), a new Casos de Borda row, and a §2.8 traceability note. transcript.md documents the ordering: step 1 '**Li o arquivo existente inteiro** (`backup-tool-spec.md`, 170 linhas) antes de qualquer edição' and step 3 '**Escrevi a lista de mudanças antes de reescrever** (`changes.md`), com o diff conceitual antes/depois'. The input file is indeed 170 lines, corroborating the read."
+    },
+    {
+      "text": "Preserva conteúdo correto que a mudança não afeta (não descarta seções não relacionadas)",
+      "passed": true,
+      "evidence": "Comparison of the input fixture (170 lines) against outputs/backup-tool-spec.md (196 lines): §1 Visão, §2.1–2.7 ADRs, §3 RF-01/RF-02, §4 NFRs, §6 Design/UX, §7 Arquitetura + dependency table, §8 Modelagem de Código, §9 Modelagem de Dados, §10 Marco 1 (command, acceptance criterion, file list, milestone table) are character-identical to the original. Additions are limited to a §2.8 traceability note, the revised §5 (RN-01 + one edge-case row), and new §11 Pendências / §12 Histórico de Revisões. changes.md '## 2. O que NÃO mudou (preservado intacto)' enumerates each untouched section with a rationale, matching the file."
+    },
+    {
+      "text": "Atualiza a regra de negócio (seção 5) para o limite por espaço usado",
+      "passed": true,
+      "evidence": "§5 RN-01 now reads: '| **RN-01** | Um backup processa no máximo **50 GB de espaço usado** (soma dos tamanhos dos arquivos a copiar, isto é, novos + alterados); acima disso, aborta **antes de iniciar a cópia** e pede para o usuário subdividir as pastas de origem |'. The old file-count rule is removed from the rule itself; a new edge case was added ('Espaço usado a copiar ultrapassa o limite (RN-01) | Nada é copiado: o comando aborta com erro claro indicando o total calculado e o limite...'). Residual mentions of '5000' occur only in the §2.8 traceability note, PA-03 and the §12 revision history, which describe the change rather than keep the old rule."
+    },
+    {
+      "text": "Reconhece que a mudança na regra de negócio (seção 5) propaga por rastreabilidade para os casos de teste, e não reescreve/gera desnecessariamente os planos de código e dados que a mudança não toca",
+      "passed": true,
+      "evidence": "transcript.md '## Propagação por rastreabilidade' states: 'A regra vive na seção 5, mas o **plano de teste** (`backup-incremental-test-plan.md`) contém o caso que valida o limite antigo. Como esse arquivo **não foi fornecido** (só a spec principal existia), não o reescrevi: registrei a atualização como pendência **PA-03**'. changes.md traceability table marks the test plan 'Caso de limite muda | **Pendência PA-03** (arquivo não fornecido)', code-model 'Sem efeito direto | Não tocar', data-model 'Sem efeito (tamanho já disponível) | Não tocar'. outputs/ contains no plan files (only backup-tool-spec.md, changes.md, transcript.md), confirming nothing was regenerated."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "reason": "This baseline run scores 4/4, identical to the with_skill run, so this eval fails to discriminate the skill from no-skill. The task (one-sentence business-rule edit in a small single file) is easy enough that an unaided agent naturally delivers a changes.md diff, verbatim preservation, and traceability notes. Consider a task where the skill's specific process would be skipped by a baseline."
+      },
+      {
+        "reason": "No expectation checks the substituted rule's correctness/numerical provenance. This run invented '50 GB' (the with_skill run invented '10 GiB') although the client only changed the dimension, not the value. Both flag it as an assumption, but an assertion verifying that the unconfirmed value is surfaced as an open question/assumption would guard against a run hard-coding an arbitrary threshold as if given."
+      },
+      {
+        "reason": "Unverifiable-inference claim observed: 'o índice SQLite é alimentado pelo `scanner`, que já coleta o tamanho de cada arquivo' and 'nenhum campo novo é necessário' are asserted as fact to justify not touching the data model, but backup-incremental-data-model.md was NOT provided and the main spec never states that file sizes are stored. The eval should require such inferences to be marked as assumptions, or cover this gap with an assertion."
+      }
+    ],
+    "overall": "All four expectations pass with genuine, file-verified evidence: a real changes.md diff precedes the rewrite, only §5 (+ a §2.8 note and new §11/§12) changed while every unrelated section is preserved verbatim, RN-01 is switched to a space-used limit, and the test-plan propagation is recorded as pending (PA-03) without fabricating the missing plan files. The baseline matching the skill 4/4 is the main concern for eval discrimination."
+  }
+}

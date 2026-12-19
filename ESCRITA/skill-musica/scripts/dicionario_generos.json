@@ -1,0 +1,74 @@
+{
+  "pop_padrao": {
+    "termos": ["coração", "sonho", "agora", "instante", "presente", "verdade", "liberdade", "promessa"],
+    "interjeicoes": ["oh", "ah", "uou"],
+    "instrumentos": [],
+    "registro": "neutro/universal — evita regionalismo forte ou gíria datada; vocabulário que soa bem traduzido, já que é a forma mais exportável"
+  },
+  "aaba": {
+    "termos": [],
+    "interjeicoes": [],
+    "instrumentos": [],
+    "registro": "forma sem vocabulário próprio — é usada por vários gêneros (jazz, MPB, pop antigo); o registro vem do gênero que a adota, não da forma em si"
+  },
+  "estrofica": {
+    "termos": ["antigamente", "lembro", "quando eu era", "beira do rio", "roça", "quintal"],
+    "interjeicoes": [],
+    "instrumentos": ["viola", "violão"],
+    "registro": "tende ao tom narrativo/nostálgico, comum em canção de raiz e cantiga — vocabulário mais formal e imagético que o pop contemporâneo"
+  },
+  "samba_cancao": {
+    "termos": ["morro", "malandro", "gafieira", "saudade", "orgulho", "batucada", "sambista", "camarote", "cordão"],
+    "interjeicoes": ["ê", "vem"],
+    "instrumentos": ["cavaquinho", "pandeiro", "surdo", "tamborim", "violão de 7 cordas"],
+    "registro": "coloquial carioca, afetivo, mistura orgulho de comunidade com melancolia — evitar formalidade excessiva"
+  },
+  "partido_alto": {
+    "termos": ["roda", "mote", "improviso", "batuque", "convite", "resenha"],
+    "interjeicoes": ["e aí", "vem"],
+    "instrumentos": ["pandeiro", "tamborim", "cavaquinho", "surdo"],
+    "registro": "conversacional, quase falado — o refrão fixo é formal o bastante pra ser lembrado, os versos de improviso podem ser bem soltos"
+  },
+  "moda_de_viola": {
+    "termos": ["sertão", "boiadeiro", "cabocla", "caboclo", "roça", "chão batido", "estrada de terra", "saudade da terra", "arado", "jaguatirica", "mata"],
+    "interjeicoes": ["ai", "oh"],
+    "instrumentos": ["viola caipira", "violão"],
+    "registro": "formal e imagético, evita gíria contemporânea — o registro é próximo do falar caipira tradicional, não do sertanejo pop atual"
+  },
+  "sertanejo_universitario": {
+    "termos": ["balada", "cerveja", "saudade", "modão", "paquera", "textinho", "mensagem", "coração partido", "arrocha", "reconciliação"],
+    "interjeicoes": ["eeeh", "ô", "vem cá", "óh"],
+    "instrumentos": ["violão", "acordeon (ocasional)"],
+    "registro": "coloquial contemporâneo, direto, referências a celular/mensagem/balada são comuns e não soam anacrônicas aqui como soariam em moda de viola"
+  },
+  "forro_pe_de_serra": {
+    "termos": ["sanfona", "sertão", "caatinga", "São João", "fogueira", "arrasta-pé", "seca", "festa junina", "zabumba", "chão"],
+    "interjeicoes": ["oxente", "eita", "vixe", "ei"],
+    "instrumentos": ["sanfona", "zabumba", "triângulo"],
+    "registro": "regionalismo nordestino explícito é bem-vindo — a autenticidade do sotaque/vocabulário é parte do apelo, diferente do sertanejo universitário"
+  },
+  "mpb_livre": {
+    "termos": [],
+    "interjeicoes": [],
+    "instrumentos": [],
+    "registro": "sem vocabulário fixo por definição — o registro é elaborado, metafórico, cada compositor constrói o próprio campo lexical; usar termos de outro gênero aqui é válido se servir à imagem, não à convenção"
+  },
+  "bossa_nova": {
+    "termos": ["mar", "praia", "sombra", "brisa", "amor", "manhã", "sol", "verão"],
+    "interjeicoes": [],
+    "instrumentos": ["violão"],
+    "registro": "contido, elegante, econômico — evita gíria e evita também o apelo direto/gritado; a sugestão vale mais que a declaração explícita"
+  },
+  "funk_carioca": {
+    "termos": ["batida", "bonde", "quebrada", "role", "vibe", "beat", "pancadão", "fluxo"],
+    "interjeicoes": ["eaew", "e aí", "vupt"],
+    "instrumentos": ["bases eletrônicas (fora do escopo lírico)"],
+    "registro": "coloquial urbano, gíria contemporânea é esperada e datável (vai soar datado em poucos anos — isso é aceito no gênero, diferente do pop/MPB)"
+  },
+  "axe_pagode": {
+    "termos": ["trio elétrico", "camarote", "roda de samba", "resenha", "bloco", "verão", "praia", "beijo"],
+    "interjeicoes": ["vem", "ei", "vamo lá"],
+    "instrumentos": ["cavaquinho (pagode)", "percussão (axé)"],
+    "registro": "festivo, coletivo, segunda pessoa do plural implícita ('vamos') é comum — letra pensada pra ser cantada em grupo, não em introspecção"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "expectations": [
+    {
+      "text": "A spec contém as 10 seções na ordem (não aplicáveis marcadas)",
+      "passed": true,
+      "evidence": "backuphd-spec.md contains all 10 sections in order: '1. Visão', '2. ADRs (Decisões de Arquitetura por Etapa)' with subsections 2.1–2.8 (Onboarding, Setup Inicial, Componentes, Frontend, Backend, API, PWA, Testes), '3. Requisitos Funcionais', '4. Requisitos Não Funcionais', '5. Regras de Negócio e Casos de Borda', '6. Design e UX', '7. Arquitetura', '8. Modelagem de Código', '9. Modelagem de Dados', '10. Estratégia de Entregas por Fases (Milestones)'. The Sumário (lines 44-56) lists them in this exact sequence, matching the skill template (core-sections.md)."
+    },
+    {
+      "text": "Nenhuma seção ou ADR trata de agentes, handoffs, MAX_TURNOS ou client de IA (sem over-spec)",
+      "passed": true,
+      "evidence": "A grep for handoff|MAX_TURNOS|OpenAI|Anthropic|agentic|multiagente|cliente de IA|embedding across all with_skill outputs returned only meta/negative mentions: spec A4 'nenhum arquivo condicional (agentic-systems.md / python-ai-api.md) foi consultado' (a self-referential compliance note), the scope exclusion line 111 'IA/LLM de qualquer tipo: nada de resumo inteligente de conflitos...' (an out-of-scope exclusion), and test-plan T-42 (a privacy test asserting no socket/grep for openai/anthropic in source). No ADR (ADR-01…ADR-32) and no functional/non-functional requirement specifies agents, handoffs, MAX_TURNOS or an AI client. Per the eval note, the bare meta mentions do not count as over-spec."
+    },
+    {
+      "text": "A seção 4 usa o baseline da categoria CLI (--help, exit codes distintos, modo não-interativo, saída máquina-legível)",
+      "passed": true,
+      "evidence": "Section 4 (Requisitos Não Funcionais) includes the CLI baseline NFRs verbatim in spirit: 'Saída máquina-legível' (--json contract + --quiet + 'stdout nunca mistura log humano e JSON'), 'Idempotência', and 'Instalação / distribuição'. The remaining CLI-baseline items are present in section 3 marked 'Inferido (baseline CLI)': RF-11 '--help completo por comando... lista os códigos de saída', RF-12 'Códigos de saída distintos por classe de erro (tabela fixa: 0,10,...)', RF-10 'Modo não-interativo: todos os parâmetros vêm de flags/bhd.toml; a execução nunca lê stdin'. A8/line 62 explicitly record that RF/NFR were pulled from 'references/rf-nfr-baseline.md' seção CLI ('--help, exit codes, --json, idempotência, instalação'). NB: per rf-nfr-baseline.md the four items span section 3 (RF) and section 4 (NFR), so the assertion wording ('seção 4') is imprecise — see eval_feedback."
+    },
+    {
+      "text": "As seções 2.6 (API) e 2.7 (PWA) são marcadas 'não se aplica, porque X'",
+      "passed": true,
+      "evidence": "Section 2.6 reads '### 2.6 API *(se necessário)* \\n\\n**Não se aplica, porque** o BackupHD é um processo local sem servidor, sem endpoint e sem cliente de rede — nenhum contrato REST/GraphQL/RPC existe.' Section 2.7 reads '### 2.7 Configurações de PWA \\n\\n**Não se aplica, porque** não é PWA: não há manifest web, service worker, cache offline nem instalabilidade em navegador.' Both state the reason, satisfying the skill's 'não se aplica, porque X' rule."
+    },
+    {
+      "text": "Há plano <slug>-test-plan.md; não há plano de Design/UX (sem interface visual)",
+      "passed": false,
+      "evidence": "First clause holds: backuphd-test-plan.md exists (51 rastreable cases, ADR-29…ADR-32), slug 'backuphd'. Second clause is violated: a Design/UX plan file WAS generated — backuphd-design-ux.md exists in outputs ('# Design e UX — BackupHD', with 'Wireframes', 'Princípios de estilo', exit-code table). The skill conditions the Design/UX plan on a visual interface ('<slug>-design-ux.md — há interface visual (seção 6)'; checklist: 'Design/UX, Código, Dados e Testes *aplicáveis* viraram arquivo separado'). A pure CLI has no visual interface; the transcript itself admits the skill 'manda pular seções \"sem interface visual\"' yet the executor generated it anyway. This is over-spec relative to the skill's condition."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 1,
+    "total": 5,
+    "pass_rate": 0.8
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "A seção 4 usa o baseline da categoria CLI (--help, exit codes distintos, modo não-interativo, saída máquina-legível)",
+        "reason": "Wording is imprecise: rf-nfr-baseline.md places --help, exit codes and non-interactive mode under the CLI 'RF comuns' (section 3), and only machine-readable output/idempotency/installation under 'NFR comuns' (section 4). As literally written ('seção 4') the assertion cannot be satisfied by a correct spec. Reword to 'as seções 3 e 4 refletem o baseline CLI' to keep the check discriminating."
+      },
+      {
+        "reason": "Expectation 5 conflates two independent outcomes (test-plan present AND design/UX absent). RUN A satisfies the first but not the second, and RUN B satisfies the second but not the first — neither run can be cleanly credited. Splitting it into two expectations would localize the over-spec signal."
+      },
+      {
+        "assertion": "Há plano <slug>-test-plan.md; não há plano de Design/UX (sem interface visual)",
+        "reason": "The strongest discriminating signal in this eval was RUN A's over-scoping into backuphd-design-ux.md. Consider also asserting that section 6 is explicitly marked 'não se aplica' for pure-CLI projects, so a spec that fills section 6 with terminal UX is caught even if it names the file differently."
+      }
+    ],
+    "overall": "RUN A (with_skill) is strong where the skill's structure matters: 10 sections in order, non-applicable API/PWA sections properly marked, CLI baseline RF/NFR correctly pulled and labeled 'Inferido (baseline CLI)', and no AI/agent over-spec (only excluded meta/negative mentions). Its single failure is genuine over-spec: it produced a full backuphd-design-ux.md despite the skill conditioning that plan on a visual interface, and its own transcript acknowledges a CLI has none. Evals are otherwise discriminating; the main weakness is assertion phrasing in expectations 3 and 5."
+  }
+}

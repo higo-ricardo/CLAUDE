@@ -1,0 +1,49 @@
+{
+  "skill_name": "skill-spec",
+  "evals": [
+    {
+      "id": 0,
+      "name": "agentic-desktop-app",
+      "prompt": "Quero montar um app desktop em Python (Flet) que ajuda freelancers a acompanhar propostas. Ele usa agentes de IA pra ler e-mails e resumir threads por cliente, e guarda tudo num banco local. Antes de eu começar a codar, me ajuda a fechar a arquitetura e o plano.",
+      "expected_output": "SPEC principal (10 seções na ordem) + 4 planos separados (design-ux, code-model, data-model, test-plan), com ADRs agênticos, RF/NFR com critério de aceite e itens inferidos sinalizados, e milestones com comando de verificação.",
+      "files": [],
+      "expectations": [
+        "A spec principal contém as 10 seções na ordem, ou marca explicitamente 'não se aplica, porque X'",
+        "A seção 2 cobre as 8 etapas de ADR usando tabela | ADR | Decisão | Motivo |",
+        "Há pelo menos um ADR específico de sistema agêntico (camada única de orquestração e/ou isolamento do client do provedor)",
+        "Cada RF e NFR tem critério de aceite concreto, com itens inferidos sinalizados como inferidos",
+        "Foram gerados os 4 planos separados: <slug>-design-ux.md, <slug>-code-model.md, <slug>-data-model.md, <slug>-test-plan.md",
+        "A seção 7 (Arquitetura) traz só árvore de alto nível; a árvore detalhada aparece apenas em <slug>-code-model.md",
+        "O plano de testes tem coluna 'Origem' e cada caso rastreia a um RF/NFR/Regra/Caso de Borda ou método",
+        "Cada Milestone tem 'O que o usuário vê' observável + comando de verificação + critério de aceite"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "cli-no-ai",
+      "prompt": "Preciso de uma ferramenta de linha de comando em Python que faz backup incremental de pastas pra um HD externo. Nada de IA. Só quero a spec pra depois implementar.",
+      "expected_output": "Spec enxuta em 10 seções sem nenhuma seção de agente/IA, com RF/NFR do baseline CLI e API/PWA marcadas 'não se aplica'; planos apenas quando aplicáveis.",
+      "files": [],
+      "expectations": [
+        "A spec contém as 10 seções na ordem (seções não aplicáveis marcadas explicitamente)",
+        "Nenhuma seção ou ADR trata de agentes, handoffs, MAX_TURNOS ou client de IA (sem over-spec)",
+        "A seção 4 usa o baseline da categoria CLI (--help, exit codes distintos, modo não-interativo, saída máquina-legível)",
+        "As seções 2.6 (API) e 2.7 (PWA) são marcadas 'não se aplica, porque X'",
+        "Há plano <slug>-test-plan.md; não há plano de Design/UX (sem interface visual)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "spec-revision",
+      "prompt": "Aqui está a spec que a gente escreveu semana passada (arquivo backup-tool-spec.md em anexo). O cliente mudou uma regra de negócio: agora o limite de backup é por espaço usado, não por número de arquivos. Atualiza a spec.",
+      "expected_output": "Atualiza a spec preservando o conteúdo correto, propondo o diff antes de reescrever, e regravando apenas o plano afetado pela mudança (regra de negócio -> seção 5 -> test-plan), sem reescrever planos que a mudança não toca.",
+      "files": ["evals/files/backup-tool-spec.md"],
+      "expectations": [
+        "Lê o arquivo existente e propõe o diff/lista de mudanças antes de reescrever",
+        "Preserva conteúdo correto que a mudança não afeta (não descarta seções não relacionadas)",
+        "Atualiza a regra de negócio (seção 5) para o limite por espaço usado",
+        "Reconhece que a mudança na regra de negócio (seção 5) propaga por rastreabilidade para os casos de teste, e não reescreve/gera desnecessariamente os planos de código e dados que a mudança não toca"
+      ]
+    }
+  ]
+}

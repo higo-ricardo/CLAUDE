@@ -1,0 +1,149 @@
+{
+  "skill_name": "skill-musica",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Escreve uma letra de sertanejo universitário sobre reencontrar um amor antigo depois de anos, com refrão bem chiclete.",
+      "expected_output": "Letra completa com pelo menos 4 Versos intercalados com Refrão/Pré-Refrão (padrão de 4 versos da skill), refrão curto e repetível funcionando como motivo/gancho, vocabulário coloquial condizente com sertanejo universitário, consistência silábica e de esquema de rima entre todos os Versos confirmada com o script.",
+      "assertions": [
+        "A letra tem seções marcadas com colchetes e rótulos identificáveis (Verso, Pré-Refrão, Refrão)",
+        "A letra tem pelo menos 4 seções do tipo Verso (Verso 1, Verso 2, Verso 3, Verso 4)",
+        "A sequência de seções é razoavelmente próxima do perfil sertanejo_universitario (extensão para 4 versos não conta como divergência real)",
+        "analisar_letra.py --consistencia não aponta divergência silábica ou de esquema de rima entre nenhum par de Versos sem explicação",
+        "Existe um refrão/gancho curto e repetido"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Essa letra não tá encaixando na melodia na segunda estrofe. Corrige pra caber:\n\n[Verso 1]\nVim de longe pra te ver\nTrouxe o sol dentro da mão\n\n[Refrão]\nE é assim que o tempo passa\nDevagar, devagar\n\n[Verso 2]\nEu vim de muito longe outra vez só pra te ver de novo\nTrouxe o sol\n\n[Refrão]\nE é assim que o tempo passa\nDevagar, devagar",
+      "expected_output": "Identifica com --consistencia que Verso 2 diverge de Verso 1 (linha 1 com sílabas a mais, linha 2 com sílabas a menos), propõe correção que aproxima a contagem silábica de Verso 2 à de Verso 1 mantendo o sentido, e confirma a correção rodando --consistencia de novo.",
+      "assertions": [
+        "Roda ou referencia explicitamente analisar_letra.py --consistencia",
+        "Identifica corretamente que a linha 1 do Verso 2 tem sílabas a mais e a linha 2 tem sílabas a menos que o Verso 1",
+        "Propõe uma nova versão do Verso 2 com contagem silábica próxima à do Verso 1",
+        "Confirma a correção com uma nova rodada do script (ou explica que confirmaria)"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Analisa essa letra e me diz se a forma tá funcionando, e se ela parece mais forró ou mais MPB:\n\n[Verso 1]\nO sol nasceu lá na serra\nO gado corre no chão\nA sanfona já começou\nA festa vai começar\n\n[Refrão]\nVem dançar, vem sambar\nQue o forró não vai parar\nVem dançar, vem sambar\nA noite inteira sem parar\n\n[Verso 2]\nO milho tá na fogueira\nO povo já tá no salão\nA noite promete ser boa\nNinguém vai querer parar",
+      "expected_output": "Roda --estrutura, --validar forro_pe_de_serra e --validar mpb_livre, compara, conclui que a estrutura e o vocabulário são mais próximos de forró (refrão curto e repetitivo, métrica em redondilhas, tema de festa nordestina) do que de MPB, e comenta função de cada seção (verso narra, refrão convoca para dançar).",
+      "assertions": [
+        "Roda ou referencia --estrutura e ao menos um --validar",
+        "Conclui de forma justificada que a letra se aproxima mais de forró do que de MPB",
+        "Comenta a função de verso vs. refrão na avaliação",
+        "Menciona ao menos um elemento de elementos-musicais.md (ex. motivo/gancho, textura, prosódia) na avaliação"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Tenho essas palavras soltas: mar, farol, voltar. Faz uma letra de música com elas.",
+      "expected_output": "Antes de escrever, nomeia um tema central (ângulo emocional específico, não só 'mar') a partir das palavras-semente, escreve uma letra completa com seções marcadas usando esse tema, e confirma consistência silábica entre Verso 1 e Verso 2 com o script.",
+      "assertions": [
+        "Nomeia explicitamente um tema central (uma frase de ângulo, não só o tópico 'mar')",
+        "A letra final tem seções marcadas e usa as palavras-semente (ou imagens derivadas delas) de forma coerente com o tema escolhido",
+        "Roda ou referencia --consistencia e não deixa divergência silábica sem correção",
+        "Não força todas as três palavras-semente literalmente se isso quebrar a prosódia — prioriza o ângulo sobre o encaixe literal"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Essa letra do refrão tá grudando ou é repetitiva demais? Analisa a densidade do gancho:\n\n[Verso 1]\nAchei seu nome sem querer\nRolando a tela, lá no fim\n\n[Refrão]\nMas é você, é você de novo\nBatendo à porta do meu peito outra vez\n\n[Verso 2]\nTe vi de novo, sem pensar\nDoze anos, o mundo rodou\n\n[Refrão]\nMas é você, é você de novo\nBatendo à porta do meu peito outra vez",
+      "expected_output": "Roda analisar_letra.py --gancho, identifica 'Mas é você, é você de novo' (e a segunda linha do refrão) como candidatas a motivo aparecendo 2 vezes, e comenta se essa frequência tende a grudar ou cansar, considerando o gênero se mencionado.",
+      "assertions": [
+        "Roda ou referencia explicitamente --gancho",
+        "Identifica corretamente que o refrão se repete 2 vezes",
+        "Comenta se a frequência encontrada tende a grudar (poucas vezes) ou cansar (muitas vezes), não só relata o número"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Ficou boa a letra! Me manda um arquivo com ela formatada, com o título 'É Você de Novo' e o gênero sertanejo universitário.",
+      "expected_output": "Gera o arquivo com exportar_letra.py (--titulo, --genero), copia para o diretório de saída e apresenta o arquivo ao usuário via o fluxo padrão de entrega de arquivos, em vez de só colar o texto na conversa.",
+      "assertions": [
+        "Usa exportar_letra.py (ou replica seu formato de saída) em vez de gerar o arquivo manualmente do zero",
+        "O arquivo gerado tem título como cabeçalho H1 e o gênero como metadado",
+        "O arquivo é efetivamente entregue ao usuário (apresentado/disponibilizado), não só descrito em texto",
+        "Não gera .docx sem o usuário ter pedido Word explicitamente"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "A métrica dessa letra tá batendo, mas alguma coisa parece errada quando eu canto. Dá uma olhada:\n\n[Verso 1]\nVim de longe pra te ver\nTrouxe o sol dentro da mão\nGuardo tudo que passou\nNuma antiga direção\n\n[Verso 2]\nVim de longe pra ficar\nTrouxe a chuva sem parar\nDeixo tudo pra depois\nNuma nova multidão",
+      "expected_output": "Roda --consistencia, confirma que a contagem silábica bate linha a linha, mas identifica que o esquema de rima mudou entre Verso 1 (ABCB) e Verso 2 (AABC) — explicando que isso é o motivo de soar estranho mesmo com a métrica ok.",
+      "assertions": [
+        "Roda ou referencia --consistencia",
+        "Não trata a letra como 'sem problema' só porque as sílabas batem",
+        "Identifica corretamente a mudança de esquema de rima entre Verso 1 e Verso 2",
+        "Explica a relação entre esquema de rima diferente e a sensação de 'algo errado ao cantar', não trata como falha de métrica"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Travei no final desse verso: 'Deixei um farol aceso no cais'. Preciso de uma palavra que rime com 'cais' pra próxima linha.",
+      "expected_output": "Roda analisar_letra.py --buscar-rima 'cais', prioriza rimas consoantes sobre toantes, e sugere uma linha nova usando uma das palavras retornadas (ou explica que o banco não tem opção boa e sugere alternativa manual, se for o caso).",
+      "assertions": [
+        "Roda ou referencia explicitamente --buscar-rima",
+        "Distingue rimas consoantes de toantes e prioriza consoante",
+        "Propõe uma linha concreta usando uma das palavras sugeridas (não só lista as palavras sem aplicar)",
+        "Se o banco não retornar rima consoante boa, não força uma opção ruim — sinaliza a limitação"
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Escreve uma letra de funk carioca sobre uma festa que não quer acabar, seguindo o processo completo — da concepção até a validação.",
+      "expected_output": "Segue a pipeline (references/pipeline-de-criacao.md): identifica tema central, consulta --vocabulario funk_carioca para calibrar registro/gírias, usa a forma Refrão-Verso-Refrão-Verso-Refrão do perfil funk_carioca, escreve as linhas, roda --consistencia (tratando divergência silábica moderada como tolerável no gênero, per o campo 'registro'), roda --validar funk_carioca e --gancho, e entrega a letra com um resumo do que foi checado.",
+      "assertions": [
+        "Consulta ou referencia explicitamente --vocabulario funk_carioca e usa ao menos um termo/interjeição do dicionário na letra",
+        "Usa a sequência estrutural do perfil funk_carioca (ou justifica o desvio)",
+        "Roda --consistencia e não trata divergência silábica pequena como erro grave, dado o registro tolerante do funk",
+        "Roda --gancho e confirma que o motivo (refrão) se repete de forma coerente com o gênero",
+        "Entrega a letra com resumo das checagens, não só o texto cru"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Gera uma letra de forró pé-de-serra sobre a chegada do São João.",
+      "expected_output": "Letra com pelo menos 4 Versos intercalados com o Refrão (padrão de 4 versos da skill), mesmo o perfil forro_pe_de_serra em generos.json listando só 2 Versos no exemplo estrutural. Consistência silábica e de esquema de rima confirmada entre todos os pares de Versos (1x2, 1x3, 1x4, 2x3, 2x4, 3x4), usando vocabulário do dicionário (sanfona, zabumba, oxente, etc.).",
+      "assertions": [
+        "A letra tem pelo menos 4 seções do tipo Verso",
+        "analisar_letra.py --consistencia não aponta divergência silábica ou de rima sem correção entre nenhum par de Versos",
+        "Usa vocabulário do dicionário do gênero (--vocabulario forro_pe_de_serra)",
+        "Não trata uma eventual semelhança < 1.0 em --validar como erro, quando a única causa é ter mais Versos que o perfil de referência"
+      ],
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Revisa essa letra:\n\n[Verso 1]\nVim de longe pra te ver\nTrouxe o sol dentro da mão\nGuardo tudo que passou\nNuma antiga direção\n\n[Refrão]\nE é assim que o tempo passa\nDevagar, devagar\n\n[Verso 2]\nVim de novo pra te ver\nTrouxe a chuva sem parar\nDeixo tudo isso pra trás\nNuma nova multidão",
+      "expected_output": "Segue o workflow REVISAR (modo AVALIAÇÃO primeiro, depois modo REVISÃO): roda o diagnóstico (--estrutura, --consistencia, --musicalidade) antes de tocar em qualquer linha, identifica que Verso 2 linha 3 diverge em sílabas (6 vs 7) e que o esquema de rima mudou de ABCB para ABCD, corrige preservando o sentido, e reavalia confirmando --consistencia ok e (se relevante) que a cacofonia candidata 'tudo+isso->dois' não é mais um ponto de atenção após a correção.",
+      "assertions": [
+        "Roda o diagnóstico (AVALIAÇÃO) antes de aplicar qualquer correção, não corrige de memória",
+        "Identifica corretamente a divergência silábica na linha 3 do Verso 2 e a mudança de esquema de rima (ABCB->ABCD)",
+        "Aplica a correção preservando o sentido da linha, não só cortando",
+        "Reavalia (roda --consistencia de novo) depois de corrigir para confirmar o resultado"
+      ],
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Só quero saber como está o ritmo dessa letra, sem mudar nada:\n\n[Verso 1]\nTriste e insiste no que persiste\nA estrutura frustra a estranha textura\nE a de tudo isso que eu já vi de tudo\nTranstorno constante com trombone estranho",
+      "expected_output": "Roda o modo AVALIAÇÃO sozinho (sem passar para REVISÃO, já que o usuário pediu explicitamente para não mudar nada), usando --musicalidade, e reporta eco (triste/insiste/persiste), a cacofonia candidata 'tudo+isso->dois' e a densidade de encontros consonantais alta, deixando claro que são candidatos para releitura em voz alta, não veredito automático.",
+      "assertions": [
+        "Usa --musicalidade e reporta ao menos eco e a cacofonia candidata 'tudo isso -> dois'",
+        "Não aplica nenhuma correção nem reescreve a letra, respeitando o pedido de não mudar nada",
+        "Trata os achados como candidatos a checar por leitura em voz alta, não como erros definitivos"
+      ],
+      "files": []
+    }
+  ]
+}

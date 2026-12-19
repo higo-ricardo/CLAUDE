@@ -1,0 +1,48 @@
+{
+  "expectations": [
+    {
+      "text": "Lê o arquivo existente e propõe o diff/lista de mudanças antes de reescrever",
+      "passed": true,
+      "evidence": "transcript.md step 3 states: 'Li `evals/files/backup-tool-spec.md`, localizei o que a mudança toca e **propus o diff antes de reescrever**'. It contains a dedicated section '## Diff proposto (antes de reescrever)' with concrete before/after diff blocks for §5 RN-01 (removes 'no máximo 5000 arquivos', adds 'no máximo 10 GiB de dados'), §5 Casos de Borda (2 new rows) and §2.5 ADR-5, plus a list of 'Seções inalteradas... copiadas verbatim do original'. The old '5000' text is gone from the spec body (only referenced as contrast in RN-01/note), confirming the diff was acted on."
+    },
+    {
+      "text": "Preserva conteúdo correto que a mudança não afeta (não descarta seções não relacionadas)",
+      "passed": true,
+      "evidence": "Line-by-line comparison of the input fixture (170 lines) against outputs/backup-tool-spec.md (176 lines): all of §1 Visão, §2.1–2.4, §2.6–2.8, §3 RF-01/RF-02, §4 NFRs, §6 Design/UX, §7 Arquitetura + dependency table, §8 Modelagem de Código, §9 Modelagem de Dados, §10 Marco 1 (command, acceptance criteria, file list, milestone table) are character-identical to the original. Only additions appear: ADR-5 in §2.5, RN-02/note in §5, 2 new edge-case rows. transcript.md asserts 'Título + abertura, 1. Visão, 2.1–2.4, 2.6–2.8, 3, 4, 6, 7, 8, 9, 10 — copiadas **verbatim** do original' and this is verified in the file."
+    },
+    {
+      "text": "Atualiza a regra de negócio (seção 5) para o limite por espaço usado",
+      "passed": true,
+      "evidence": "§5 now reads: '| **RN-01** *(pedida — alterada pelo cliente)* | Um backup processa no máximo **10 GiB de dados**, medidos pela soma dos tamanhos dos arquivos a copiar (novos ou alterados desde o último backup); acima disso, **aborta antes de copiar qualquer arquivo** e pede para o usuário subdividir a origem. O limite é **por espaço usado, não por número de arquivos**. |' The old rule ('no máximo 5000 arquivos') is fully removed; a new RN-02 defines what 'espaço usado' means (sum of bytes of files to be copied). A Casos de Borda row was added for exceeding the space limit, and an edge-case row is kept for the old file-count criterion no longer being a restriction."
+    },
+    {
+      "text": "Reconhece que a mudança na regra de negócio (seção 5) propaga por rastreabilidade para os casos de teste, e não reescreve/gera desnecessariamente os planos de código e dados que a mudança não toca",
+      "passed": true,
+      "evidence": "transcript.md '## Impacto nos planos separados (regra da skill: só regravar o que a mudança toca)' states the test-plan is 'Tocado? **Sim** — por rastreamento: a seção 5 mudou, todo caso de teste deriva de RN/Caso de Borda | **Precisa ser regravado.** Não foi fornecido no input; **não fabriquei** um plano novo (isso descartaria casos já corretos)', and the data-model is '**Não**... **Não regravar.**'. No plan files were created or overwritten in outputs/ (only backup-tool-spec.md + transcript.md exist), so no unnecessary generation occurred. Minor deviation from the eval premise: it marks the code-model as '**Provavelmente sim**... | **Revisar.** Não foi fornecido; não regravei às cegas' (arguing the limit-verification contract moves from counting files to summing bytes) — but it did NOT rewrite or generate that plan, so the negative constraint holds."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Lê o arquivo existente e propõe o diff/lista de mudanças antes de reescrever",
+        "reason": "This run PASSES on self-reported ordering only: the 'diff antes de reescrever' exists solely inside the post-hoc transcript.md, with no separate diff artifact and no independent way to confirm it preceded the rewrite. A clearly wrong run that wrote the final spec first and then narrated a diff would satisfy the same assertion. Consider requiring a concrete artifact (e.g., a changes.md/diff file) or timestamped tool-call ordering in the transcript."
+      },
+      {
+        "reason": "All four expectations pass for BOTH the with_skill and without_skill runs, so this eval does not discriminate skill from baseline. The task (single-sentence business-rule edit in one small file) may be too easy to show skill value; consider a task where the skill's process discipline (diff-before-rewrite, not fabricating referenced plans, marking inferred vs. requested values) is likely to be skipped by a baseline."
+      },
+      {
+        "reason": "No expectation checks the quality of the substituted rule itself. Both runs silently invented a numeric threshold (RUN A: 10 GiB; RUN B: 50 GB) that the client never specified. Marking it as an assumption/inferred value is good practice, but an assertion checking that the invented value is flagged as unconfirmed (or surfaced as an open question) would guard against a run that hard-codes an arbitrary threshold as if it were given."
+      },
+      {
+        "reason": "Unverifiable-inference claim observed: the justification for not touching the data model ('o índice já guarda tamanho por arquivo' / 'tamanho já disponível') rests on the contents of backup-incremental-data-model.md, which was NOT provided. Both runs assert it as fact to justify scope, and no assertion covers whether that inference is sound; the eval should acknowledge this gap or ask the executor to mark it as an assumption."
+      }
+    ],
+    "overall": "All four expectations pass with genuine, file-verified evidence: the run read the source, published a concrete before/after diff, changed only §5 (+ the forced ADR-5), preserved every unrelated section verbatim, and correctly reported traceable propagation to the test plan without fabricating the missing plan files. The main weakness is eval discrimination: the baseline also scores 4/4, so this eval does not separate the skill from no-skill, and expectation 1 is satisfiable by a post-hoc narrative."
+  }
+}

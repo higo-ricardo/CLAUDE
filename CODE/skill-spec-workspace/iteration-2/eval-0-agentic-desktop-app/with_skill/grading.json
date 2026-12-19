@@ -1,0 +1,70 @@
+{
+  "expectations": [
+    {
+      "text": "A spec principal contém as 10 seções na ordem, ou marca explicitamente 'não se aplica, porque X'",
+      "passed": true,
+      "evidence": "propostas-freelancer-spec.md traz as seções 1–10 em ordem; 2.6 (API) e 2.7 (PWA) marcadas explicitamente 'Não se aplica, porque...' (linhas 152–162)."
+    },
+    {
+      "text": "A seção 2 cobre as 8 etapas de ADR usando tabela | ADR | Decisão | Motivo |",
+      "passed": true,
+      "evidence": "Subseções 2.1–2.5 e 2.8 usam a tabela '| ADR | Decisão | Motivo |'; 2.6 e 2.7 são marcadas 'não se aplica' em vez de tabela."
+    },
+    {
+      "text": "Há pelo menos um ADR específico de sistema agêntico (camada única de orquestração e/ou isolamento do client do provedor)",
+      "passed": true,
+      "evidence": "ADR-6 ('Uma única camada de orquestração agêntica') e ADR-11 ('O client do provedor é isolado em um único módulo')."
+    },
+    {
+      "text": "Cada RF e NFR tem critério de aceite concreto, com itens inferidos sinalizados como inferidos",
+      "passed": true,
+      "evidence": "RF-01..RF-16 têm coluna 'Critério de aceite' com limites mensuráveis; NFRs trazem regras checáveis (CPU < 3%, P95 < 2 s, taxa de erro < 2%, etc.); itens inferidos marcados como [inferido]/(inferido)."
+    },
+    {
+      "text": "Foram gerados os 4 planos separados: design-ux, code-model, data-model, test-plan",
+      "passed": true,
+      "evidence": "Arquivos presentes: propostas-freelancer-design-ux.md, propostas-freelancer-code-model.md, propostas-freelancer-data-model.md e propostas-freelancer-test-plan.md."
+    },
+    {
+      "text": "A seção 7 (Arquitetura) traz só árvore de alto nível; a árvore detalhada aparece apenas em code-model",
+      "passed": true,
+      "evidence": "Seção 7 mostra apenas 5 pastas de alto nível (ui/, dominio/, agentes/, infra/, testes/) e remete a árvore detalhada a propostas-freelancer-code-model.md ('Árvore de Arquivos Detalhada')."
+    },
+    {
+      "text": "O plano de testes tem coluna 'Origem' e cada caso rastreia a um RF/NFR/Regra/Caso de Borda ou método",
+      "passed": true,
+      "evidence": "propostas-freelancer-test-plan.md tem coluna 'Origem'; T-01..T-30 rastreiam a RF/NFR/RN/Caso de Borda ou método (ex.: T-16 → `OrcamentoExecucao.excedido`, T-25 → `registrar_resumo`)."
+    },
+    {
+      "text": "Cada Milestone tem 'O que o usuário vê' observável + comando de verificação + critério de aceite",
+      "passed": true,
+      "evidence": "Marcos 1–5 contêm 'O que o usuário vê' (com comando executável), 'Comando de verificação' e 'Critério de aceite' (ex.: Marco 3, linhas 416–443)."
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "A spec principal contém as 10 seções na ordem, ou marca explicitamente 'não se aplica, porque X'",
+        "reason": "Verificar apenas a presença/ordem das seções não garante conteúdo substantivo; um arquivo com cabeçalhos vazios passaria. Sugere-se exigir conteúdo mínimo por seção (ex.: ao menos um ADR/tabela ou parágrafo) ou checagem de subseções obrigatórias."
+      },
+      {
+        "assertion": "Cada RF e NFR tem critério de aceite concreto, com itens inferidos sinalizados como inferidos",
+        "reason": "A asserção não distingue critério mensurável de texto genérico ('funciona bem' passaria). Sugere-se verificar a presença de limiar numérico ou condição testável em cada critério de aceite."
+      },
+      {
+        "assertion": "O plano de testes tem coluna 'Origem' e cada caso rastreia a um RF/NFR/Regra/Caso de Borda ou método",
+        "reason": "Presença da coluna não garante que cada valor de 'Origem' corresponda a um identificador real (ex.: 'N/A' passaria). Sugere-se validar que todo valor case com um RF/NFR/RN/CB/método declarado nas seções 3–5 ou no code-model."
+      },
+      {
+        "reason": "Nenhuma asserção verifica a profundidade dos ADRs agênticos (ex.: valor de MAX_TURNOS, mecanismo de isolamento testável por varredura de imports), o que permitiria um ADR superficial passar."
+      }
+    ],
+    "overall": "Ambas as runs atendem às 8 asserções estruturais; as asserções são majoritariamente estruturais e não discriminam qualidade de conteúdo entre os runs. Sugere-se adicionar checagens de conteúdo/mensurabilidade para torná-las mais discriminantes."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "classico": {
+    "nome": "Clássico de livro de colorir",
+    "idade_minima": 0,
+    "clause_pt": "traço de livro de colorir clássico: contornos pretos uniformes e limpos, grandes áreas abertas, poucos detalhes pequenos",
+    "clause_en": "classic coloring book line art: clean uniform black outlines, large open areas, few small details"
+  },
+  "chibi": {
+    "nome": "Chibi/Kawaii",
+    "idade_minima": 0,
+    "clause_pt": "estilo chibi/kawaii: proporções fofas com cabeça grande, olhos grandes e arredondados, corpo pequeno e arredondado, traços simples e macios",
+    "clause_en": "chibi/kawaii style: cute proportions with an oversized head, big round eyes, a small rounded body, soft simple linework"
+  },
+  "doodle": {
+    "nome": "Doodle/rabisco solto",
+    "idade_minima": 0,
+    "clause_pt": "estilo doodle/rabisco solto: traços levemente irregulares e espontâneos, visual descontraído, mantendo contornos fechados e fáceis de colorir",
+    "clause_en": "loose doodle style: slightly irregular, playful linework with a relaxed look, while keeping closed, easy-to-color outlines"
+  },
+  "ligne_claire": {
+    "nome": "Ligne claire (traço europeu clássico)",
+    "idade_minima": 0,
+    "clause_pt": "estilo ligne claire (traço europeu clássico): linha de espessura uniforme do início ao fim, sem variação de peso de traço, visual limpo de quadrinho vintage",
+    "clause_en": "ligne claire style (classic European clear-line): uniform line weight throughout with no variation, a clean vintage comic look"
+  },
+  "papel_recortado": {
+    "nome": "Papel recortado/geométrico",
+    "idade_minima": 4,
+    "clause_pt": "estilo papel recortado/geométrico: formas mais angulares e simplificadas, como se fossem silhuetas recortadas de papel, contornos retos e curvas suaves",
+    "clause_en": "paper-cut/geometric style: more angular, simplified shapes as if cut from paper silhouettes, straight edges and soft curves"
+  },
+  "mandala": {
+    "nome": "Mandala/padrões repetitivos",
+    "idade_minima": 6,
+    "clause_pt": "estilo mandala/padronado: elementos organizados em padrões simétricos e repetitivos ao redor do protagonista, com áreas de colorir de tamanho médio (nem muito pequenas nem muito grandes)",
+    "clause_en": "mandala/pattern style: elements arranged in symmetrical, repeating patterns around the protagonist, medium-sized colorable areas (not too small, not too large)"
+  }
+}

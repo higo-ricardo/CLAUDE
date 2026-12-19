@@ -1,0 +1,48 @@
+{
+  "relevancia": {
+    "veredito": "ok | ajustar | inviavel",
+    "evidencia": "<científica: lacuna de mapa_lacunas.json + fontes que a apontam (chaves de fontes.json); social: dado, demanda ou público afetado vindo de fonte real>",
+    "ajuste_necessario": "<obrigatório se veredito = ajustar; senão null>"
+  },
+  "problema": {
+    "veredito": "ok | ajustar | inviavel",
+    "pergunta_pesquisa": "<o problema em UMA pergunta investigável>",
+    "evidencia": "<população/contexto, fenômeno/variável, recorte; por que cabe em duracao_meses>",
+    "ajuste_necessario": null
+  },
+  "originalidade": {
+    "veredito": "ok | ajustar | inviavel",
+    "buscas_duplicidade": [
+      "<query 1 — ex.: termos do problema completo no Catálogo CAPES>",
+      "<query 2 — ex.: mesmos termos na BDTD ou equivalente>"
+    ],
+    "trabalhos_mais_proximos": "<os 2-3 trabalhos mais próximos encontrados e no que este projeto difere de cada um>",
+    "contribuicao": "<a contribuição do projeto em uma frase>",
+    "evidencia": "<por que a lacuna continua real depois das buscas de duplicidade>",
+    "ajuste_necessario": null
+  },
+  "fundamentacao": {
+    "veredito": "ok | ajustar | inviavel",
+    "evidencia": "<conceitos/autores-base nomeados; como os sub-temas se conectam ao problema; divergências terminológicas resolvidas>",
+    "ajuste_necessario": null
+  },
+  "metodologia": {
+    "veredito": "ok | ajustar | inviavel",
+    "abordagem_prevista": "<tipo de pesquisa escolhido a partir do Passo 4, ex.: DSR, estudo de caso, survey>",
+    "evidencia": "<por que esse método responde ao problema; ligação objetivo → dado → análise; ética/CEP se envolver seres humanos>",
+    "ajuste_necessario": null
+  },
+  "viabilidade": {
+    "veredito": "ok | ajustar | inviavel",
+    "fonte_informacao": "usuario | fonte_publica",
+    "evidencia": "<acesso a dados/campo, recursos, competências do candidato, prazo de aprovação no comitê de ética — conforme informado, nunca presumido>",
+    "ajuste_necessario": null
+  },
+  "alinhamento": {
+    "veredito": "ok | ajustar | inviavel",
+    "fonte_informacao": "usuario | fonte_publica",
+    "evidencia": "<linha de pesquisa escolhida pertence às linhas do programa; aderência explicada; interesses/produção do orientador conforme informado pelo usuário ou verificados em fonte pública (ex.: Currículo Lattes). Se orientador = null, registrar e recomendar levantamento de potenciais orientadores>",
+    "ajuste_necessario": null
+  },
+  "confirmado_pelo_usuario": false
+}

@@ -1,0 +1,77 @@
+{
+  "expectations": [
+    {
+      "text": "A spec contém as 10 seções na ordem (seções não aplicáveis marcadas explicitamente)",
+      "passed": true,
+      "evidence": "backup-incremental-spec.md lista 1. Visão, 2. ADRs (2.1–2.8), 3. RF, 4. NFR, 5. Regras/Casos, 6. Design e UX, 7. Arquitetura, 8. Modelagem de Código, 9. Modelagem de Dados, 10. Milestones; 2.4/2.6/2.7 trazem 'NÃO se aplica, porque X'."
+    },
+    {
+      "text": "Nenhuma seção ou ADR trata de agentes, handoffs, MAX_TURNOS ou client de IA (sem over-spec). Meta/negative mentions (compliance note \"no AI reference file consulted\", scope exclusion) do NOT count.",
+      "passed": true,
+      "evidence": "Menções a IA/LLM/agente aparecem apenas como exclusão de escopo ('Qualquer componente de IA/LLM/agente' fora do v1) e ADR-16 'Nenhum provedor externo / nenhuma IA'; nenhum ADR ou seção modela agente, handoff, MAX_TURNOS ou client de IA. Transcript registra que agentic-systems.md/python-ai-api.md não foram lidos."
+    },
+    {
+      "text": "As seções 3 e 4 refletem o baseline CLI (--help, exit codes distintos, modo não-interativo, saída máquina-legível)",
+      "passed": true,
+      "evidence": "Seção 3: RF-12 (--help com exemplos), RF-13 (exit codes distintos), RF-14 (modo não-interativo), RF-15 (--json/--quiet). Seção 4: NFRs de Observabilidade/Instalação e tabela de exit codes na Seção 6; todos os 4 marcadores presentes."
+    },
+    {
+      "text": "As seções 2.6 (API) e 2.7 (PWA) são marcadas 'não se aplica, porque X'",
+      "passed": true,
+      "evidence": "2.6: 'NÃO se aplica, porque bkinc não expõe API de rede.' 2.7: 'NÃO se aplica, porque bkinc não é uma aplicação web.'"
+    },
+    {
+      "text": "Há plano <slug>-test-plan.md",
+      "passed": true,
+      "evidence": "Arquivo backup-incremental-test-plan.md presente (12582 bytes) com casos T-01…T-36 e coluna Origem."
+    },
+    {
+      "text": "Não há plano de Design/UX separado para um CLI puro (a seção 6 fica inline na spec)",
+      "passed": true,
+      "evidence": "Nenhum arquivo *-design-ux.md no diretório de outputs; a UX de terminal (comandos, --help, saída, exit codes) está inline na Seção 6 da spec."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "claims": [
+    {
+      "claim": "Zero dependências de runtime (apenas biblioteca padrão)",
+      "type": "factual",
+      "verified": true,
+      "evidence": "ADR-4 e NFR Instalação afirmam stdlib-only; consistente com o restante da spec."
+    },
+    {
+      "claim": "Cobertura mínima de 85% em core/",
+      "type": "quality",
+      "verified": true,
+      "evidence": "ADR-18 explicita a meta de 85% branch coverage em core/."
+    },
+    {
+      "claim": "Nenhuma seção condicional de IA foi incluída",
+      "type": "process",
+      "verified": true,
+      "evidence": "Transcript confirma que agentic-systems.md e python-ai-api.md não foram lidos."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Não há plano de Design/UX separado para um CLI puro (a seção 6 fica inline na spec)",
+        "reason": "A asserção só verifica a ausência do arquivo *-design-ux.md. Ela passaria mesmo se a Seção 6 fosse um 'não se aplica' vazio (como no old_skill), em vez de conter a UX de terminal inline exigida pela skill para CLI. Considere checar que a Seção 6 contém a superfície de comandos/exit codes."
+      },
+      {
+        "reason": "Nenhuma asserção mede se a spec é 'lean' nem se a Seção 6 contém UX inline; a diferença entre with_skill (Seção 6 rica) e old_skill (Seção 6 'não se aplica') não é capturada pelos evals atuais."
+      }
+    ],
+    "overall": "Todas as 6 asserções passam para with_skill. Os evals são fracos para discriminar a qualidade da UX inline e a distribuição do baseline CLI entre as Seções 3 e 4."
+  }
+}

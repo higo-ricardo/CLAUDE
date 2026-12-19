@@ -1,0 +1,23 @@
+{
+  "skill_name": "skill-video-infantil-3d",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Quero começar uma série infantil 3D nova. O protagonista é um filhote de raposa curioso e a coadjuvante é uma tartaruga tranquila. Cria a bíblia de personagens e o primeiro episódio, com um passarinho convidado, sobre a lição de esperar a vez para brincar.",
+      "expected_output": "Cria character-bible.md com protagonista (raposa) e coadjuvante (tartaruga) detalhados, mais o roteiro completo do episódio 1 (3-4min) com convidado passarinho, seguindo o arco de 6 batidas, letras de música, elementos sensoriais por cena e prompts de vídeo 3D por cena.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Já tenho a série 'Raposinha e Tarta' com bíblia de personagens pronta (em anexo). Escreve o episódio 2, com uma coruja convidada, sobre a lição de pedir ajuda quando precisa.",
+      "expected_output": "Lê a bíblia existente, reutiliza a descrição visual exata do elenco fixo, cria a coruja convidada, e escreve o episódio 2 completo no mesmo formato do episódio 1, mantendo consistência visual e de tom.",
+      "files": ["character-bible.md"]
+    },
+    {
+      "id": 3,
+      "prompt": "Roda a validação no roteiro do episódio 1 que você gerou e me diz se ele passa nas checagens de duração e elementos sensoriais.",
+      "expected_output": "Executa scripts/validar_roteiro.py no arquivo do episódio 1 e reporta o resultado (passou/falhou) com detalhes por checagem.",
+      "files": []
+    }
+  ]
+}
