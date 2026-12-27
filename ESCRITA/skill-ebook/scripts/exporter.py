@@ -16,6 +16,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "../data")
@@ -59,35 +60,51 @@ def export_epub(input_file, output_file, cover, project):
 
 
 def export_docx(input_file, output_file, template, project):
+    """pandoc + formatação A4 (references/14-formatacao-a4.md)."""
     if not check_pandoc():
         _pandoc_missing()
+        return False
+
+    try:
+        from docx import Document
+        from formatar_a4 import formatar
+    except ImportError:
+        print("❌ python-docx não encontrado. Instale: pip install python-docx")
         return False
 
     cmd = ["pandoc", input_file, "-o", output_file]
     cmd += build_metadata_args(project)
     if template and os.path.exists(template):
         cmd += [f"--reference-doc={template}"]
+    if not _run(cmd, output_file):
+        return False
 
-    return _run(cmd, output_file)
+    doc = Document(output_file)
+    for aviso in formatar(doc):
+        print(f"⚠️  {aviso}")
+    doc.save(output_file)
+    return True
 
 
 def export_pdf(input_file, output_file, project):
-    if not check_pandoc():
-        _pandoc_missing()
+    """PDF a partir do DOCX formatado, para manter as mesmas regras."""
+    office = shutil.which("soffice") or shutil.which("libreoffice")
+    if not office:
+        print("❌ LibreOffice não encontrado (necessário para o PDF em A4).")
+        print("   Instale o LibreOffice ou exporte em DOCX e salve como PDF no Word.")
         return False
 
-    # Tentar weasyprint primeiro, fallback para xelatex
-    engines = ["weasyprint", "xelatex", "pdflatex"]
-    for engine in engines:
-        if shutil.which(engine):
-            cmd = ["pandoc", input_file, "-o", output_file,
-                   f"--pdf-engine={engine}", "--toc", "--toc-depth=2"]
-            cmd += build_metadata_args(project)
-            if _run(cmd, output_file):
-                return True
-    print("❌ Nenhum motor PDF disponível (weasyprint, xelatex, pdflatex).")
-    print("   Instale: pip install weasyprint  ou  sudo apt install texlive")
-    return False
+    with tempfile.TemporaryDirectory() as tmp:
+        docx = os.path.join(tmp, "ebook.docx")
+        if not export_docx(input_file, docx, None, project):
+            return False
+        cmd = [office, "--headless", "--convert-to", "pdf", "--outdir", tmp, docx]
+        pdf = os.path.join(tmp, "ebook.pdf")
+        if not _run(cmd, pdf) or not os.path.exists(pdf):
+            return False
+        shutil.move(pdf, output_file)
+    print(f"✅ PDF: {output_file}")
+    return True
 
 
 def _run(cmd, output_file):
@@ -150,6 +167,14 @@ def main():
     base = os.path.splitext(args.input)[0]
     output = args.output or f"{base}.{args.format}"
     project = load_project()
+
+    if project.get("title"):
+        n = len([w for w in project["title"].split() if any(c.isalnum() for c in w)])
+        if n > 8:
+            print(f"❌ título com {n} palavras (máximo 8).")
+            sys.exit(1)
+    else:
+        print("⚠️  project.json sem título: limite de 8 palavras não verificado.")
 
     if args.format == "epub":
         ok = export_epub(args.input, output, args.cover, project)

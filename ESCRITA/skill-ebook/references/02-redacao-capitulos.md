@@ -50,9 +50,9 @@ e engajamento do leitor do início ao fim.
 
 ---
 
-## Tree of Thought Aplicado à Redação
+## Tree of Thought na Abertura do Capítulo
 
-Para cada capítulo, gere 3 abordagens antes de escrever:
+Gere 3 abordagens só para a abertura; o restante é escrito direto:
 
 ```
 Caminho A — Abordagem Narrativa
@@ -66,7 +66,7 @@ Caminho C — Abordagem Socrática
 ```
 
 Avalie cada caminho pelo critério do projeto (tom + público + gênero) e
-escreva usando a abordagem mais adequada — ou uma combinação.
+abra o capítulo com a abordagem mais adequada — ou uma combinação.
 
 ---
 
@@ -95,7 +95,7 @@ escreva usando a abordagem mais adequada — ou uma combinação.
 - [ ] Todos os conceitos exemplificados?
 - [ ] Transição com o capítulo anterior e próximo?
 - [ ] Ausência de informações falsas ou não verificáveis?
-- [ ] Tamanho adequado ao escopo do projeto?
+- [ ] Capítulo curto, resolvendo uma única etapa do problema?
 
 ---
 

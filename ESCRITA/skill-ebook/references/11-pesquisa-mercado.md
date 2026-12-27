@@ -113,5 +113,5 @@ o que está perdendo relevância · implicação para o projeto.
 5. **Atualidade por padrão** — preferir a versão mais recente de um dado.
 
 Entrega para: ARQUITETO (gaps de mercado → sumário), AUTOR (dados
-verificados → redação), CRÍTICO (fact-check → validação), EDITOR
+verificados → redação), CRÍTICO (fact-check → validação), COPYWRITER
 (referências formatadas → ABNT).

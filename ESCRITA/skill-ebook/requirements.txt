@@ -16,8 +16,8 @@
 #   Windows:        winget install JohnMacFarlane.Pandoc
 #   Docs:           https://pandoc.org/installing.html
 #
-# PDF via weasyprint (alternativa ao xelatex, mais fácil de instalar):
-weasyprint>=60.0
+# DOCX/PDF em A4 (formatar_a4.py). PDF também requer LibreOffice (sistema).
+python-docx>=1.0
 
 # ── Desenvolvimento e testes (opcionais) ─────────────────────────────────────
 # Descomente para ambiente de desenvolvimento:

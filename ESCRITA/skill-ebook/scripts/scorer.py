@@ -37,6 +37,8 @@ SECTION_NAMES = {
 
 STAGE_THRESHOLDS = {"M4": 7.0, "M6": 8.0}
 
+MIN_S4 = 7.0  # piso de integridade factual, independente da média
+
 GATE_NAMES = {"M4": "Rascunho aprovado", "M6": "Pronto para publicar"}
 
 
@@ -83,6 +85,8 @@ def scorecard_md(chapter, version, stage, s1, s2, s3, s4, s5, final, threshold, 
         f"**Status**: {'✅ APROVADO' if status else '❌ RETRABALHO NECESSÁRIO'}",
         f"**Seção mais fraca**: {weakest_section(s1, s2, s3, s4, s5)}",
     ]
+    if s4 < MIN_S4:
+        lines.append(f"**Bloqueio**: S4 {s4} abaixo do mínimo {MIN_S4} em integridade factual")
     return "\n".join(lines)
 
 
@@ -162,7 +166,7 @@ def main():
 
     final = calculate_score(args.s1, args.s2, args.s3, args.s4, args.s5)
     threshold = STAGE_THRESHOLDS.get(args.stage, 7.0)
-    approved = final >= threshold
+    approved = final >= threshold and args.s4 >= MIN_S4
 
     data[args.chapter] = {
         "scores": {"S1": args.s1, "S2": args.s2, "S3": args.s3,

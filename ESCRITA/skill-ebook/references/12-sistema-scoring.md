@@ -49,6 +49,11 @@ os dois gates e sua qualidade só é medida no score de M6.
 
 ---
 
+**Piso factual**: S4 abaixo de 7.0 reprova em qualquer gate, mesmo com média
+suficiente. Retrabalho: AUTOR/REVISOR, com nova validação do CRÍTICO.
+
+---
+
 ## Score consolidado do projeto
 
 ```bash

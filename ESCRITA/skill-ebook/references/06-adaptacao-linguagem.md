@@ -1,6 +1,6 @@
 # 06 — Adaptação de Linguagem
 
-**Agente**: SIMPLIFICADOR  
+**Agente**: REVISOR (modo simplificação)  
 **Estágio**: M4/M5
 
 ---
@@ -48,7 +48,7 @@
 
 ## Gerador de Analogias
 
-Para qualquer conceito técnico, o SIMPLIFICADOR gera 3 analogias do cotidiano:
+Para qualquer conceito técnico, o REVISOR gera 3 analogias do cotidiano:
 
 Exemplo: "cache de memória"
 1. "É como a bancada de trabalho de um carpinteiro — os materiais mais usados ficam ali do lado, não no armário"

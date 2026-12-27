@@ -57,15 +57,17 @@ Ato 3 (25%): Clímax + Resolução
 
 ## Geração de Sumário (output padrão)
 
+Avalie 3 caminhos de estrutura (Tree of Thought) antes de propor o sumário.
+
 Estrutura: Introdução (propósito, público, como usar) → Partes numeradas,
-cada uma com capítulos (título, objetivo, tópicos, desfecho esperado) →
+cada uma com capítulos (título, etapa do problema que resolve, tópicos, o que libera para o próximo) →
 Conclusão (síntese, próximos passos, CTA) → Apêndices, se houver.
 
 ---
 
 ## Princípios de Arquitetura Editorial
 
-1. **Progressão**: cada capítulo constrói sobre o anterior
+1. **Progressão**: cada capítulo é curto, resolve uma etapa do problema e libera a seguinte (em ficção, uma etapa do conflito)
 2. **Proporção**: nenhuma parte > 40% do total
 3. **Equilíbrio teoria/prática**: máx. 60% teoria em livros práticos
 4. **Ganchos entre capítulos**: antecipação ao final de cada um

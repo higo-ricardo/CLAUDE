@@ -33,21 +33,20 @@ import sys
 
 # ── Voz passiva ───────────────────────────────────────────────────────────────
 
-PASSIVE_PATTERNS = [
-    r'\b(é|são|foi|foram|será|serão|seria|seriam|tem sido|têm sido)\s+\w+d[ao]s?\b',
-    r'\b(está|estão|estava|estavam|estará|estarão)\s+sendo\s+\w+d[ao]s?\b',
-    r'\b(pode|podem|deve|devem)\s+ser\s+\w+d[ao]s?\b',
-]
+# Particípio regular sem acento no radical (exclui "sólida", "rápido") ou irregular.
+_PART = (r"(?:[a-zçãõ]+(?:ad|id|íd)|feit|dit|escrit|vist|post|abert|cobert|pag|ganh|gast|"
+         r"aceit|eleit|pres|impress|suspens|express|extint)[ao]s?|entregues?")
+_AUX = (r"(?:é|são|foi|foram|será|serão|seria|seriam|sido|sendo|ser|era|eram|seja|sejam|"
+        r"fosse|fossem)")
+PASSIVE_RE = re.compile(rf"(?<!\w){_AUX}\s+(?:{_PART})(?!\w)", re.IGNORECASE)
 
 
 def detect_passive(text):
     results = []
     for i, line in enumerate(text.splitlines(), 1):
-        for pat in PASSIVE_PATTERNS:
-            matches = re.findall(pat, line, re.IGNORECASE)
-            if matches:
-                results.append({"linha": i, "trecho": line.strip()[:120]})
-                break
+        for m in PASSIVE_RE.finditer(line):
+            results.append({"linha": i, "expressao": m.group(0),
+                            "trecho": line.strip()[:120]})
     return results
 
 
@@ -282,7 +281,7 @@ def main():
                                  "avancado", "especialista"])
     parser.add_argument("--glossary", help="JSON com lista de termos técnicos")
     parser.add_argument("--summary", help="JSON com sumário planejado (modo gap)")
-    parser.add_argument("--chapters-dir", default=".", help="Diretório com .md dos capítulos")
+    parser.add_argument("--chapters-dir", help="Diretório com .md dos capítulos")
     args = parser.parse_args()
 
     if args.mode in ("passive", "readability", "jargon", "numbering", "all"):
@@ -293,6 +292,9 @@ def main():
             sys.exit(1)
         with open(args.text, "r", encoding="utf-8") as f:
             text = f.read()
+
+    if args.mode in ("balance", "gap") and not args.chapters_dir:
+        parser.error(f"--chapters-dir é obrigatório para o modo {args.mode}")
 
     output = None
 

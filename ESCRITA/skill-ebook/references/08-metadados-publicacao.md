@@ -1,13 +1,13 @@
 # 08 — Metadados e Publicação
 
-**Agente**: EDITOR | **Estágio**: M8
+**Agente**: COPYWRITER | **Estágio**: M8
 
 ---
 
 ## Objetivo
 Preparar elementos editoriais e de marketing para publicação.
 Metadados estruturados e checklist são gerados por `publisher.py`.
-O EDITOR foca em copy criativo (blurb, página de vendas, bio).
+O COPYWRITER foca em copy criativo (blurb, página de vendas, bio).
 
 ---
 
@@ -25,7 +25,7 @@ Preencher `data/project.json` com os campos do briefing (M1) antes de executar.
 
 ---
 
-## O que o EDITOR escreve (criativo)
+## O que o COPYWRITER escreve (criativo)
 
 ### Blurb — Fórmula padrão
 ```

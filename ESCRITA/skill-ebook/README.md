@@ -17,20 +17,26 @@ editora-ebook-v2/
 ├── requirements.txt
 │
 ├── agents/
-│   └── critico.md
+│   ├── orquestrador.md
+│   ├── arquiteto.md
+│   ├── pesquisador.md
+│   ├── autor.md
+│   ├── revisor.md
+│   ├── critico.md
+│   └── copywriter.md
 │
 ├── references/                       ← Contexto enxugado para a LLM
-│   ├── 01 a 13 *.md
+│   ├── 01 a 14 *.md
 │
 ├── scripts/
 │   ├── runner.py       ← Ponto de entrada único
-│   ├── streamer.py     ← Chunk + streaming SSE
 │   ├── scorer.py       ← Score S1–S5
 │   ├── analyzer.py     ← Legibilidade, voz passiva, jargões
 │   ├── versioner.py    ← Estado, diff, rollback
 │   ├── decisions.py    ← Decisões editoriais
 │   ├── publisher.py    ← Metadados YAML, checklist
 │   ├── exporter.py     ← EPUB/DOCX/PDF
+│   ├── formatar_a4.py  ← A4/Arial (usado no DOCX/PDF)
 │   └── templater.py    ← Templates Markdown
 │
 ├── templates/
@@ -77,22 +83,6 @@ python scripts/runner.py "versioner.py --action state"
 python scripts/runner.py "scorer.py --consolidate"
 echo "[SCRIPT: decisions.py --action list]" | python scripts/runner.py --pipe
 python scripts/runner.py --interactive
-```
-
-### streamer.py — chunk e streaming
-
-```bash
-# Dividir capítulo longo em chunks
-python scripts/streamer.py chunk-file \
-  --input capitulo.md --size 300 --overlap 50 --output-dir /tmp/chunks
-
-# Pipeline chunk + análise consolidada
-python scripts/streamer.py chunk-analyze \
-  --input manuscrito.md --mode passive --size 300 --overlap 50
-
-# Script com output linha a linha
-python scripts/streamer.py stream-pipe \
-  --command "analyzer.py --text cap.md --mode readability --level leigo"
 ```
 
 ### scorer.py
@@ -170,31 +160,6 @@ Templates: `capitulo-nonfiction` `capitulo-ficcao` `conclusao` `blurb` `rosto` `
 
 ---
 
-## Chunk & Streaming — arquitetura
-
-### Chunk de arquivos
-
-```
-Arquivo original
-  ↓ streamer.py chunk-file --size 300 --overlap 50
-chunk_000.md → analyzer.py → JSON
-chunk_001.md → analyzer.py → JSON
-chunk_002.md → analyzer.py → JSON
-  ↓ consolidate_results()
-Relatório unificado
-```
-
-O overlap (palavras compartilhadas entre chunks adjacentes) evita
-que ocorrências nas bordas dos chunks sejam perdidas.
-
-### Streaming de processo
-
-`streamer.py stream-pipe` executa qualquer script via `subprocess.Popen`
-entregando output linha a linha sem buffer. Útil para scripts lentos
-em arquivos grandes.
-
----
-
 ## Benchmark de performance (medido, Python 3.12)
 
 | Operação | Tempo |
@@ -209,7 +174,6 @@ em arquivos grandes.
 | publisher.py — checklist | 30ms |
 | templater.py — fill template | 30ms |
 | **9 scripts em sequência** | **~275ms** |
-| chunk-analyze (1043 palavras, 6 chunks) | 350ms |
 
 ---
 

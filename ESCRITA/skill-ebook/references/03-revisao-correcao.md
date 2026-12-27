@@ -54,7 +54,7 @@ sem precisar detectá-los manualmente.
 - [ ] Citações longas (>3 linhas): recuo 4cm, fonte 10, sem aspas
 - [ ] Citações indiretas: sem aspas, referência autor-data
 - [ ] Referências: ordem alfabética, ABNT NBR 6023
-- [ ] Figuras: título abaixo; Tabelas: título acima
+- [ ] Ilustrações e tabelas: título acima; fonte abaixo
 
 ---
 

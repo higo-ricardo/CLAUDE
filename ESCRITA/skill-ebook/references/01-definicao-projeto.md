@@ -16,7 +16,7 @@ clareza de propósito, público e escopo.
 Colete **todas** as informações abaixo antes de avançar:
 
 ### Identidade do Projeto
-- [ ] **Título provisório** (pode ser alterado depois)
+- [ ] **Título provisório** — máximo 8 palavras (pode ser alterado depois)
 - [ ] **Subtítulo** (opcional, mas recomendado para não-ficção)
 - [ ] **Gênero** — ex: autoajuda, negócios, ficção científica, técnico, educacional, receitas...
 - [ ] **Subgênero / nicho** — ex: produtividade para mães, romance distópico YA, Python para iniciantes
@@ -80,6 +80,6 @@ editoriais subsequentes.
 similar: buscar os 5 títulos mais vendidos no nicho, identificar gaps,
 sugerir ângulos diferenciados.
 
-**Gerador de Títulos (ToT)** — 9 opções (3 por abordagem): Benefício
+**Gerador de Títulos (ToT)** — 9 opções (3 por abordagem), cada uma com até 8 palavras: Benefício
 (foco no resultado do leitor), Curiosidade (desperta interesse
 imediato), Autoridade (posiciona como referência).

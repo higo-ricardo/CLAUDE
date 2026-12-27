@@ -30,6 +30,10 @@ O CRÍTICO recebe os resultados e foca no que os scripts não alcançam.
 
 ## O que o CRÍTICO avalia (julgamento)
 
+### Unidade Editorial (M6)
+- Voz e tom consistentes entre capítulos
+- Referências citadas presentes na lista final
+
 ### Anti-Alucinação
 - Afirmações absolutas ("sempre", "nunca", "100%") sem justificativa
 - Citações de pessoas reais — verificáveis?

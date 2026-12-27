@@ -1,6 +1,6 @@
 # 09 — Formatação e Export
 
-**Agente**: FORMATADOR  
+**Responsável**: ORQUESTRADOR (executa `exporter.py`)  
 **Estágio**: M7
 
 ---
@@ -18,7 +18,7 @@ visual profissional e pronto para distribuição.
 | **Markdown (.md)** | Edição, versionamento, base para outros | Nativo |
 | **HTML** | Web, conversão para EPUB | Pandoc / manual |
 | **DOCX** | Revisão colaborativa, impressão | python-docx |
-| **PDF** | Distribuição direta, preservação de layout | WeasyPrint / reportlab |
+| **PDF** | Distribuição direta, preservação de layout | LibreOffice (a partir do DOCX) |
 | **EPUB** | Kindle, Kobo, Apple Books | Pandoc + calibre |
 
 ---
@@ -46,6 +46,10 @@ Conclusão → Referências → Sobre o Autor.
 
 ---
 
+DOCX e PDF seguem `references/14-formatacao-a4.md`.
+
+---
+
 ## Checklist de Formatação Final
 
 - [ ] Capa: título, autor, imagem ou cor de fundo
@@ -66,7 +70,7 @@ Conclusão → Referências → Sobre o Autor.
 
 Usar `exporter.py --format {epub,docx,pdf}` (ver `SKILL.md`) — já
 implementa os comandos pandoc equivalentes (`--toc`, `--epub-cover-image`,
-`--reference-doc`, seleção de motor PDF). Não reconstruir os comandos
+`--reference-doc`, conversão para PDF). Não reconstruir os comandos
 manualmente.
 
 ---
