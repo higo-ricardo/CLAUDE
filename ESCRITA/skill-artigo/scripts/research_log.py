@@ -16,8 +16,16 @@ Uso via CLI:
   python research_log.py add-busca --log research_log.json --subtema subtema1 --idioma pt|en --query "..."
   python research_log.py add-fonte --log research_log.json --subtema subtema1 \
       --autor "SILVA, J." --ano 2023 --titulo "..." --veiculo "..." --tipo artigo \
-      --url "..." [--lido]
+      --url "..." [--doi "..."] [--volume 10] [--numero 2] [--paginas "1-15"] \
+      [--editora "..."] [--local "..."] [--edicao 2] [--instituicao "..."] \
+      [--organizadores "..."] [--acessado-em "2026-12-28"] \
+      [--data-publicacao "2026-12-20"] [--lido]
   python research_log.py show --log research_log.json
+
+Para vários autores, separe com ';' no campo --autor (ex.:
+"SILVA, João; SANTOS, Ana"). Os campos opcionais de metadados alimentam o
+reference_formatter.py (volume, número, páginas, DOI, editora, local, edição,
+instituição, organizadores, data de acesso e data de publicação).
 """
 import argparse
 import json
@@ -70,7 +78,11 @@ def add_busca(log: dict, subtema: str, idioma: str, query: str) -> dict:
 
 
 def add_fonte(log: dict, subtema: str, autor: str, ano, titulo: str, veiculo: str,
-              tipo: str, url: str = "", lido: bool = True) -> dict:
+              tipo: str, url: str = "", lido: bool = True, *,
+              doi: str = "", volume: str = "", numero: str = "", paginas: str = "",
+              editora: str = "", local: str = "", edicao: str = "",
+              instituicao: str = "", organizadores: str = "",
+              acessado_em: str = "", data_publicacao: str = "") -> dict:
     if tipo not in TIPOS_FONTE_VALIDOS:
         raise ValueError(f"tipo deve ser um de: {', '.join(TIPOS_FONTE_VALIDOS)}")
     _garantir_subtema(log, subtema)
@@ -78,6 +90,15 @@ def add_fonte(log: dict, subtema: str, autor: str, ano, titulo: str, veiculo: st
         "autor": autor, "ano": ano, "titulo": titulo, "veiculo": veiculo,
         "tipo": tipo, "url": url, "lido": bool(lido),
     }
+    metadados = {
+        "doi": doi, "volume": volume, "numero": numero, "paginas": paginas,
+        "editora": editora, "local": local, "edicao": edicao,
+        "instituicao": instituicao, "organizadores": organizadores,
+        "acessado_em": acessado_em, "data_publicacao": data_publicacao,
+    }
+    for chave, valor in metadados.items():
+        if valor is not None and str(valor).strip():
+            fonte[chave] = str(valor).strip()
     log["subtemas"][subtema]["fontes_validadas"].append(fonte)
     return log
 
@@ -117,6 +138,17 @@ def _cli():
     p_fonte.add_argument("--veiculo", required=True, help="Periódico, editora, repositório etc.")
     p_fonte.add_argument("--tipo", required=True, choices=TIPOS_FONTE_VALIDOS)
     p_fonte.add_argument("--url", default="")
+    p_fonte.add_argument("--doi", default="", help="DOI da fonte (com ou sem https://doi.org/)")
+    p_fonte.add_argument("--volume", default="")
+    p_fonte.add_argument("--numero", default="")
+    p_fonte.add_argument("--paginas", default="", help="Faixa de páginas, ex.: 12-25")
+    p_fonte.add_argument("--editora", default="")
+    p_fonte.add_argument("--local", default="", help="Local de publicação (cidade)")
+    p_fonte.add_argument("--edicao", default="")
+    p_fonte.add_argument("--instituicao", default="", help="Instituição (tese/dissertação)")
+    p_fonte.add_argument("--organizadores", default="", help="Organizadores de livro/capítulo, separados por ';'")
+    p_fonte.add_argument("--acessado-em", default="", help="Data de acesso à URL, ex.: 2026-12-28")
+    p_fonte.add_argument("--data-publicacao", default="", help="Data de publicação (para sites), ex.: 2026-12-20")
     p_fonte.add_argument("--lido", action="store_true", default=True)
     p_fonte.add_argument("--nao-lido", dest="lido", action="store_false")
 
@@ -148,7 +180,12 @@ def _cli():
     if args.cmd == "add-fonte":
         log = carregar(args.log)
         add_fonte(log, args.subtema, args.autor, args.ano, args.titulo,
-                   args.veiculo, args.tipo, args.url, args.lido)
+                   args.veiculo, args.tipo, args.url, args.lido,
+                   doi=args.doi, volume=args.volume, numero=args.numero,
+                   paginas=args.paginas, editora=args.editora, local=args.local,
+                   edicao=args.edicao, instituicao=args.instituicao,
+                   organizadores=args.organizadores, acessado_em=args.acessado_em,
+                   data_publicacao=args.data_publicacao)
         salvar(args.log, log)
         print(f"Fonte registrada em '{args.subtema}': {args.autor} ({args.ano})")
         return

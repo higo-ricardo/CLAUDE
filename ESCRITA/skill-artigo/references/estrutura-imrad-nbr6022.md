@@ -28,6 +28,10 @@ A NBR 6022:2018 rege a apresentação de artigos em publicação periódica cien
 
 Referências (obrigatório), agradecimentos e apêndices/anexos (opcionais).
 
+## Tabelas e figuras (opcionais)
+
+Tabelas e figuras seguem a NBR 6022/NBR 14724 e, quando houver, as normas do periódico: numeração sequencial, chamada no texto antes de aparecer, título acima, fonte e notas abaixo (para dados/imagens de terceiros, crédito e autorização quando necessário). O `docx_builder.py` aceita as chaves opcionais `tabelas` e `figuras` no config (globais ou dentro de cada seção) e aplica legenda, fonte/notas e formatação mecânica — sem gerar dados nem gráficos. O guia de campos, aliases e mensagens de erro está em `references/tabelas-figuras-docx.md`. Sem essas chaves, o `.docx` continua exatamente no fluxo anterior.
+
 ## Normas de citação — qual usar
 
 A norma de citação segue o periódico-alvo, não uma regra fixa de área — sempre confira as "normas para autores" do periódico antes de fechar. Como referência geral do que costuma predominar:
@@ -35,7 +39,9 @@ A norma de citação segue o periódico-alvo, não uma regra fixa de área — s
 - **APA**: comum em psicologia, administração, e periódicos com pretensão internacional mesmo publicando em português.
 - **Vancouver**: comum em periódicos de saúde/medicina/biomédicas.
 
-O `reference_formatter.py` suporta as três (`--estilo abnt|apa|vancouver`).
+O `reference_formatter.py` suporta as três (`--estilo abnt|apa|vancouver`), com regras de autoria múltipla, volume, número, páginas, DOI, editora, local, edição, instituição, organizadores e data de acesso; ele não preenche data de acesso sozinho (use `acessado_em` no log ou `--data-acesso`). O `citation_checker.py`, porém, verifica automaticamente apenas citações **autor-data** (ABNT/APA, incluindo narrativas e múltiplos autores). Citações **Vancouver numéricas** (`[1]`, `[1,2]`, `[1-3]`) são detectadas e avisadas, mas não têm resolução automática número → referência: nesse caso, a checagem é manual e o script retorna código 2 (não verificado).
+
+Para conferir se o registro bibliográfico existe e se DOI/ano/título são coerentes, o `source_validator.py` consulta Crossref e OpenAlex quando há rede. Ele é uma checagem externa complementar (aviso por padrão; `--strict` para gate) e não substitui a leitura da fonte nem cobre necessariamente livros, capítulos, teses antigas ou páginas web fora desses índices — ver `SKILL.md`.
 
 ## Alerta: autoplágio e publicação duplicada (modo extração de tese/TCC/dissertação)
 

@@ -36,10 +36,25 @@ Priorize: periódicos/repositórios acadêmicos, revisões recentes, trabalhos-�
 
 ```
 python {scripts_dir}/research_log.py add-fonte --log {log_path} --subtema {subtema} \
-    --autor "SOBRENOME, Nome" --ano <ano> --titulo "..." --veiculo "..." \
-    --tipo artigo|tese|dissertacao|livro|capitulo|site|revisao --url "..."
+    --autor "SOBRENOME, Nome; SOBRENOME, Nome" --ano <ano> --titulo "..." \
+    --veiculo "..." --tipo artigo|tese|dissertacao|livro|capitulo|site|revisao \
+    --url "..." --doi "..." --volume <n> --numero <n> --paginas "A-B" \
+    --editora "..." --local "..." --edicao <n> --instituicao "..." \
+    --organizadores "..." --acessado-em "AAAA-MM-DD"
 ```
+Preencha os metadados opcionais que a fonte oferece (DOI, volume, número, páginas, editora, local, edição, instituição, organizadores, data de acesso): eles alimentam a formatação ABNT/APA/Vancouver e a validação externa. Vários autores vão separados por `;`.
 Lembre-se: um artigo tem espaço para poucas citações centrais, não uma revisão exaustiva. Prefira 2-4 fontes realmente fortes a muitas fontes fracas — não busque só para "bater número".
+
+### 3.1 Valide externamente os metadados (quando houver rede)
+
+```
+python {scripts_dir}/source_validator.py --log {log_path} --atualizar-log --json
+```
+O script consulta Crossref e OpenAlex pelo DOI/título e anexa `validacao_externa` a cada fonte. Ele é aviso por padrão (saída 0); use `--strict` só se o orquestrador pedir gate bloqueante. Leia o relatório:
+- `verificada`: metadados localizados; prossiga.
+- `conflito` ou `retratada`: corrija DOI/ano ou descarte/substitua a fonte antes de contar como validada.
+- `nao_encontrada`: para artigo/tese/dissertação, confira manualmente ou prefira outra fonte; para livro/capítulo/site, faça conferência manual (índices não cobrem tudo).
+- `nao_verificada`: rede/API indisponível; não significa fonte fabricada. Registre a fonte normalmente e avise o orquestrador de que a validação externa ficou pendente.
 
 ### 4. Repita até o piso mínimo (mas não muito além dele)
 
@@ -56,6 +71,6 @@ Ao contrário de uma tese, aqui exagerar na cobertura por subtema é desperdíci
 
 1. Confirmação de conformidade (buscas por idioma, fontes validadas, piso atingido).
 2. Síntese do subtema (2-3 parágrafos).
-3. Pontos de atenção: fontes descartadas e por quê, divergências relevantes dentro do subtema.
+3. Pontos de atenção: fontes descartadas e por quê, divergências relevantes dentro do subtema, e pendências de validação externa (`conflito`, `nao_encontrada`, `retratada` ou `nao_verificada`).
 
 Parafraseie sempre — nunca reproduza trechos das fontes na síntese.

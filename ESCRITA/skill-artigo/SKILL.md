@@ -21,7 +21,7 @@ Pergunte ao usuário (ou infira do pedido, confirmando antes de prosseguir) qual
 
 > **Agentes e workflow completo:** ambos os modos têm um diagrama detalhado, com o que é paralelizável e o que fica sempre com o orquestrador, em `agents/README.md`. Leia-o antes de conduzir qualquer um dos dois modos — este arquivo dá a visão geral; o `agents/README.md` dá a sequência exata de execução.
 
-> **Divisão de trabalho:** decisões de recorte, fatiamento, comparação de fontes, definição de contribuição/objetivo e a redação de Método/Resultados/Discussão sempre exigem julgamento seu (ou de um agente especializado, nunca de um script). As partes mecânicas — contagem de cobertura de busca, cruzamento de citações, formatação de referências, extração de estrutura de documento, checagem de completude estrutural, montagem do `.docx` — foram extraídas para `scripts/` (ver tabela abaixo).
+> **Divisão de trabalho:** decisões de recorte, fatiamento, comparação de fontes, definição de contribuição/objetivo e a redação de Método/Resultados/Discussão sempre exigem julgamento seu (ou de um agente especializado, nunca de um script). As partes mecânicas — contagem de cobertura de busca, validação externa de metadados de fontes, cruzamento de citações, formatação de referências, extração de estrutura de documento, checagem de completude estrutural, montagem do `.docx` (incluindo tabelas e figuras opcionais) — foram extraídas para `scripts/` (ver tabela abaixo).
 
 ## Modo A — Extração (TCC/tese/dissertação → artigo(s))
 
@@ -43,7 +43,7 @@ Pergunte periódico-alvo (se já souber), norma de citação (ABNT/APA/Vancouver
 
 ### 4. Extraia e reescreva cada fatia
 
-Use o agente `agents/extrator-tese.md` (ou siga as mesmas instruções inline) para condensar cada fatia em seções de artigo — nunca copiando trechos da tese verbatim. Registre no `research_log.json` de cada artigo as fontes que vieram da tese (revalidando cada uma — não herde citações desatualizadas sem checar).
+Use o agente `agents/extrator-tese.md` (ou siga as mesmas instruções inline) para condensar cada fatia em seções de artigo — nunca copiando trechos da tese verbatim. Registre no `research_log.json` de cada artigo as fontes que vieram da tese (revalidando cada uma — não herde citações desatualizadas sem checar; quando possível, confira também os metadados em Crossref/OpenAlex com `source_validator.py` e corrija DOI, ano ou título divergentes).
 
 ### 5. Redija a nota de origem — obrigatória
 
@@ -69,11 +69,17 @@ python scripts/research_log.py init --log research_log.json --recorte "<recorte>
 Mesma lógica de busca real (nunca de memória) da skill-doutorado, em escala menor. Registre tudo:
 ```bash
 python scripts/research_log.py add-busca --log research_log.json --subtema <sub> --idioma pt|en --query "..."
-python scripts/research_log.py add-fonte --log research_log.json --subtema <sub> --autor "SOBRENOME, Nome" --ano <ano> --titulo "..." --veiculo "..." --tipo artigo --url "..."
+python scripts/research_log.py add-fonte --log research_log.json --subtema <sub> --autor "SOBRENOME, Nome" --ano <ano> --titulo "..." --veiculo "..." --tipo artigo --url "..." --doi "..." --volume <n> --numero <n> --paginas "A-B" --acessado-em "AAAA-MM-DD"
 ```
+Vários autores vão separados por `;` no campo `--autor`. Os campos `--doi`, `--volume`, `--numero`, `--paginas`, `--editora`, `--local`, `--edicao`, `--instituicao`, `--organizadores`, `--acessado-em` e `--data-publicacao` são opcionais, mas alimentam diretamente o `reference_formatter.py` e o `source_validator.py` — preencha o que a fonte oferece.
+
 Confira o piso antes de seguir:
 ```bash
 python scripts/search_tracker.py --log research_log.json
+```
+Quando houver rede, rode também a validação externa de metadados (advisória por padrão; ver seção própria abaixo):
+```bash
+python scripts/source_validator.py --log research_log.json --atualizar-log
 ```
 
 ### 4. Compare as fontes e defina a contribuição do artigo
@@ -90,15 +96,40 @@ Tudo em `scripts/` faz apenas contagem, checagem cruzada, extração estrutural 
 
 | Script | Usado em | O que faz |
 |---|---|---|
-| `research_log.py` | Ambos os modos | Mantém o `research_log.json` — `init` (com `--subtemas`), `add-busca`, `add-fonte`, `show` |
+| `research_log.py` | Ambos os modos | Mantém o `research_log.json` — `init` (com `--subtemas`), `add-busca`, `add-fonte` (com metadados opcionais: `--doi`, `--volume`, `--numero`, `--paginas`, `--editora`, `--local`, `--edicao`, `--instituicao`, `--organizadores`, `--acessado-em`, `--data-publicacao`), `show` |
 | `search_tracker.py` | Ambos | Confere piso mínimo (2 buscas/idioma, 2-4 fontes por subtema) |
-| `citation_checker.py` | Ambos | Cruza citações do rascunho com fontes validadas — pega citação fabricada |
-| `reference_formatter.py` | Ambos | Formata referências em ABNT, APA ou Vancouver (`--estilo`), conforme o periódico-alvo |
+| `source_validator.py` | Ambos (opcional; requer rede) | Valida os metadados das fontes contra Crossref e OpenAlex (DOI/título, ano, conflito de DOI, retratação); grava relatório e, com `--atualizar-log`, anota `validacao_externa` em cada fonte. Aviso por padrão; `--strict` transforma em gate (códigos 0/1/2) |
+| `citation_checker.py` | Ambos | Cruza citações autor-data (ABNT/APA, incluindo narrativas e múltiplos autores) com fontes validadas — pega citação fabricada; não cobre Vancouver numérico (`[1]`), que é detectado e avisado; zero citações reconhecidas = NÃO VERIFICADO (nunca OK) |
+| `reference_formatter.py` | Ambos | Formata referências em ABNT (NBR 6023), APA 7 ou Vancouver (`--estilo`), com regras de autoria múltipla (até 3/20/6 autores, depois `et al.`/reticências) e metadados de volume, número, páginas, DOI, editora, local, edição, instituição, organizadores e acesso; não inventa data de acesso (use `acessado_em` ou `--data-acesso`) |
 | `extrair_estrutura.py` | Modo A | Lê a tese/TCC (.docx ou .md) e devolve capítulos/seções com contagem de palavras — apoia a decisão de fatiamento |
 | `structure_checker.py` | Ambos | Confere completude do `config.json` do artigo: seções IMRaD obrigatórias presentes e com tamanho mínimo, resumo/abstract dentro da faixa de palavras, contagem de palavras-chave, limite total do periódico |
-| `docx_builder.py` | Ambos | Monta o `.docx` final (título, autoria, resumo/abstract bilíngue, corpo, referências) a partir do `config.json` — ver docstring e `assets/config_exemplo.json` |
+| `docx_builder.py` | Ambos | Monta o `.docx` final (título, autoria, resumo/abstract bilíngue, corpo, tabelas/figuras opcionais, referências) a partir do `config.json` — ver docstring, `assets/config_exemplo.json` e `references/tabelas-figuras-docx.md` |
 
-Fluxo de fechamento: monte o `config.json` (meta + secoes; `referencias_log` aponta para o `research_log.json` e gera as referências na norma escolhida automaticamente), rode `structure_checker.py` e `citation_checker.py`, resolva pendências, rode `docx_builder.py`, e siga a verificação visual em "Formato de entrega".
+Fluxo de fechamento: monte o `config.json` (meta + secoes; `tabelas`/`figuras` são opcionais; `referencias_log` aponta para o `research_log.json` e gera as referências na norma escolhida automaticamente), rode `source_validator.py` se houver rede e quiser conferir metadados, `structure_checker.py` e `citation_checker.py`, resolva pendências, rode `docx_builder.py`, e siga a verificação visual em "Formato de entrega".
+
+### Validação externa de fontes (opcional, recomendada)
+
+O `source_validator.py` consulta Crossref e OpenAlex sem chave de API, usando o DOI da fonte ou busca por título. Ele não prova que a fonte é boa nem substitui a leitura do artigo: verifica se o registro bibliográfico existe, se o DOI/título/ano são coerentes e se há retratação. Defina seu e-mail em `CROSSREF_MAILTO`, `OPENALEX_MAILTO` ou `SKILL_ARTIGO_MAILTO` para usar o *polite pool*; `--sleep` (padrão 1 s) espaça as consultas.
+
+```bash
+python scripts/source_validator.py --log research_log.json --atualizar-log --json
+python scripts/source_validator.py --log research_log.json --strict   # somente se quiser gate bloqueante
+```
+
+Status por fonte:
+- `verificada` — encontrada em ao menos um índice, sem conflito de DOI/retratação; confiança `alta` (dois índices, sem divergência de ano) ou `média` (um índice ou ano divergente). Ainda assim, confira manualmente se o ano divergente é relevante.
+- `nao_encontrada` — nenhum índice disponível encontrou a fonte. Para artigo/tese, trate como suspeita e confira/descarte; para livro, capítulo, site ou tese antiga, que podem não estar indexados, faça conferência manual antes de concluir que é fabricada.
+- `conflito` — o DOI informado resolve para outro título, ou nenhum índice confirma o DOI informado e a busca encontra só outro DOI; corrija o metadado ou descarte até resolver. Se o DOI for confirmado em um índice e outro índice trouxer uma versão/preprint com DOI diferente, isso é apenas aviso.
+- `retratada` — fonte retratada/removida; não use como sustentação e substitua.
+- `nao_verificada` — rede/API indisponível ou nenhum índice consultável. Isso é pendência de verificação, não prova de fabricação; repita quando houver rede ou confira manualmente.
+
+Com `--atualizar-log`, cada fonte do log recebe `validacao_externa` (status, confiança, índices encontrados, DOI confirmado, avisos e data). O relatório textual/JSON é lateral e não altera o texto do artigo. **Por padrão o script é aviso e sai com 0; use `--strict` apenas quando quiser que pendências retornem 1 (não encontrada/conflito/retratada) ou 2 (incompleta/sem fontes).** Erros de índice não são convertidos em acusação de fonte fabricada.
+
+### Tabelas e figuras no `.docx` (opcional)
+
+O `docx_builder.py` aceita listas opcionais `tabelas` e `figuras` no `config.json` (globais, ancoradas por `"secao"`, ou dentro da própria seção). Numeração e legendas são automáticas (`Tabela 1 – Título`, `Figura 1 – Título`), com fonte/notas e imagens locais relativas ao config. Sem essas chaves, o fluxo e o `.docx` continuam exatamente como antes. O script não gera dados nem gráficos: as tabelas são arrays de células e as figuras são arquivos de imagem já preparados. Detalhes, exemplos e regras ABNT em `references/tabelas-figuras-docx.md`.
+
+> **Limite do `citation_checker.py`:** ele verifica citações autor-data (ABNT/APA), inclusive narrativas (`Silva (2020)`, `Silva e Santos (2020)`) e múltiplos autores (`(SILVA; SANTOS, 2020)`, `(Silva & Santos, 2020)`, `(Silva et al., 2020)`). Citações numéricas no estilo Vancouver (`[1]`, `[1,2]`, `[1-3]`) **não** são resolvidas automaticamente: o script as detecta, emite aviso e sai com código 2 (não verificado). Nesse caso, confira manualmente o mapeamento número → referência. Códigos de saída: `0` = OK; `1` = citação órfã; `2` = não verificado (zero citações autor-data reconhecidas ou presença de citações numéricas não suportadas). `total_citacoes_no_texto == 0` nunca é tratado como OK.
 
 ## Estrutura, IMRaD e normas de citação
 
@@ -106,7 +137,7 @@ Antes de montar qualquer artigo, leia `references/estrutura-imrad-nbr6022.md` �
 
 ## Formato de entrega
 
-Gere sempre como `.docx`, nunca só texto no chat. Depois de rodar `docx_builder.py`, converta para PDF e confira visualmente antes de entregar:
+Gere sempre como `.docx`, nunca só texto no chat. Depois de rodar `docx_builder.py` (incluindo tabelas/figuras, se houver), converta para PDF e confira visualmente antes de entregar — incluindo se cada tabela/figura aparece na seção certa, com legenda, fonte e sem corte de página:
 ```bash
 python /mnt/skills/public/docx/scripts/office/soffice.py --headless --convert-to pdf artigo.docx
 pdftoppm -jpeg -r 100 artigo.pdf pagina

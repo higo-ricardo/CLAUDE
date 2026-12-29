@@ -15,13 +15,13 @@ Nenhum agente aqui decide o recorte do artigo, quantos artigos uma tese deve vir
 
 ## Responsabilidades
 
-**Pesquisador de subtema** — Cobre: buscar, ler, validar fontes, registrar no log, sintetizar o subtema. Não cobre: decidir quantos subtemas o artigo tem, comparar subtemas entre si.
+**Pesquisador de subtema** — Cobre: buscar, ler, validar fontes, registrar no log (com metadados e DOI quando disponíveis), rodar `source_validator.py` quando houver rede, sintetizar o subtema. Não cobre: decidir quantos subtemas o artigo tem, comparar subtemas entre si, nem tratar falha de rede como prova de fonte fabricada.
 
 **Redator de seção** — Cobre: redigir um bloco de conteúdo (tipicamente Introdução por subtema) a partir de fontes já validadas. Não cobre: Método/Resultados/Discussão/Conclusão (ficam com o orquestrador, que tem a visão do estudo relatado), escolher fontes além das recebidas.
 
 **Extrator de tese/TCC/dissertação** — Cobre: reescrever (não copiar) uma fatia já definida da tese como seção de artigo, respeitando limite de palavras e sinalizando conteúdo que pertence a outro artigo candidato. Não cobre: decidir o fatiamento em si, validar sozinho fontes novas sem repassar ao orquestrador.
 
-**Auditor de citações e estrutura** — Cobre: rodar `citation_checker.py`/`search_tracker.py`/`structure_checker.py`, ler criticamente fontes centrais, conferir nota de origem em modo extração. Não cobre: editar o texto ou decidir como resolver as pendências.
+**Auditor de citações e estrutura** — Cobre: rodar `source_validator.py` (quando houver rede; aviso por padrão, `--strict` só como gate decidido pelo orquestrador), `citation_checker.py`, `search_tracker.py` e `structure_checker.py`, ler criticamente fontes centrais, conferir nota de origem em modo extração. Não cobre: editar o texto ou decidir como resolver as pendências; não cobre tratar `nao_verificada` por rede como fonte fabricada.
 
 ## Workflow completo — Modo criação (artigo do zero a partir de um prompt)
 
@@ -38,8 +38,11 @@ Orquestrador                              Agentes
    → inicializa research_log.json
                                            3. [PARALELO] 1x Pesquisador de
                                               subtema por subtema
-                                              → registra buscas/fontes,
-                                                devolve síntese
+                                              → registra buscas/fontes (DOI e
+                                                 metadados), roda
+                                                 source_validator.py quando
+                                                 houver rede,
+                                                devolve síntese + pendências
 4. Comparar as sínteses recebidas
 5. Definir a contribuição/objetivo do
    artigo (mais pontual que a lacuna
@@ -65,13 +68,16 @@ Orquestrador                              Agentes
    entre os blocos paralelos
                                            Auditor de citações e estrutura
                                            revisa o rascunho consolidado
+                                           (inclui source_validator.py se
+                                           houver rede)
                                            → devolve pendências
 ─── se houver pendência bloqueante,
     orquestrador resolve e manda
     auditar de novo ───
 9. Monta o .docx final
    (reference_formatter.py na norma
-   escolhida, docx_builder.py) e
+   escolhida, docx_builder.py — com
+   tabelas/figuras se houver) e
    verifica visualmente antes de
    entregar
 ```
@@ -106,7 +112,10 @@ Orquestrador                              Agentes
    fontes que vieram da tese e que o
    Extrator sinalizou (valida cada uma
    antes de registrar — a tese pode ter
-   citações desatualizadas)
+   citações desatualizadas). Roda
+   source_validator.py se houver rede
+   para conferir DOI/título/ano e
+   retratação
 6. [opcional] Se a tese for antiga ou
    precisar de literatura mais recente
    para a versão-artigo:
@@ -118,7 +127,8 @@ Orquestrador                              Agentes
    o config.json de cada artigo
                                            Auditor de citações e estrutura
                                            revisa cada rascunho, incluindo
-                                           a checagem da nota de origem
+                                           a checagem da nota de origem e
+                                           source_validator.py se houver rede
 ─── se houver pendência bloqueante,
     orquestrador resolve e manda
     auditar de novo ───

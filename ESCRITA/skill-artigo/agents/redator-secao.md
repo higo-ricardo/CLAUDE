@@ -23,7 +23,7 @@ Como em qualquer síntese de literatura, agrupe pelo que as fontes sustentam, n�
 
 ### 2. Redija em prosa corrida, parafraseando, com extensão de artigo (não de tese)
 
-Um artigo é curto — o seu bloco provavelmente terá 1-3 parágrafos, não uma seção inteira com subseções. Parafraseie sempre, cite no formato `(SOBRENOME, ano)` ou `Sobrenome (ano)` (formato exato, para o `citation_checker.py` reconhecer). Cite apenas autores/anos da lista recebida.
+Um artigo é curto — o seu bloco provavelmente terá 1-3 parágrafos, não uma seção inteira com subseções. Parafraseie sempre, cite em autor-data: `(SILVA, 2020)`, `(Silva, 2020)`, `(SILVA; SANTOS, 2020)`, `(Silva & Santos, 2020)`, `(Silva et al., 2020)`, ou narrativas como `Silva (2020)` e `Silva e Santos (2020)`. O `citation_checker.py` reconhece esses formatos, mas não Vancouver numérico (`[1]`). Cite apenas autores/anos da lista recebida.
 
 ### 3. Conecte ao objetivo do artigo
 

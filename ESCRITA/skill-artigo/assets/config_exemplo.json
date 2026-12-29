@@ -17,6 +17,8 @@
     {"titulo": "Discussão", "texto": "..."},
     {"titulo": "Conclusão", "texto": "..."}
   ],
+  "tabelas": [],
+  "figuras": [],
   "numerar_secoes": false,
   "referencias_log": "research_log.json"
 }
